@@ -1,0 +1,70 @@
+{
+  "args": {
+    "mode": "train",
+    "max_len": 512,
+    "evidence": "full",
+    "eval_batch_size": 16,
+    "device": "auto",
+    "fp16": true,
+    "limit": null,
+    "model": "roberta-large-mnli",
+    "train": "data/pairs_train.jsonl",
+    "dev": "data/pairs_dev.jsonl",
+    "test_file": "data/pairs_test.jsonl",
+    "test": true,
+    "lr": 2e-05,
+    "epochs": 5,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "seed": 2,
+    "grad_checkpointing": false,
+    "tag": "",
+    "checkpoint_dir": "checkpoints",
+    "output_dir": "output"
+  },
+  "label_index": {
+    "Supports": 2,
+    "Refutes": 0,
+    "NEI": 1
+  },
+  "truncated": {
+    "train": 172,
+    "dev": 22
+  },
+  "best_epoch": 4,
+  "best_dev_macro_f1": 0.7560412544222582,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.069093893070032,
+      "dev_macro_f1": 0.6704545454545454,
+      "dev_accuracy": 0.6637931034482759
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5858492780439924,
+      "dev_macro_f1": 0.7038777051485715,
+      "dev_accuracy": 0.7155172413793104
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.23787545488852233,
+      "dev_macro_f1": 0.7452056179696925,
+      "dev_accuracy": 0.7672413793103449
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.1251825405028879,
+      "dev_macro_f1": 0.7560412544222582,
+      "dev_accuracy": 0.7758620689655172
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.054638932444072225,
+      "dev_macro_f1": 0.7532964987558532,
+      "dev_accuracy": 0.7672413793103449
+    }
+  ]
+}

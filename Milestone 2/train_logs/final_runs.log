@@ -1,0 +1,191 @@
++ for seed in 1 2 3
++ python code/strong_baseline.py train --model roberta-large-mnli --lr 2e-5 --epochs 5 --seed 1 --test
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 7066.08it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+/content/m2/code/strong_baseline.py:226: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 2, 'Refutes': 0, 'NEI': 1}
+truncated to 512 tokens: train 172/803, dev 22/116
+epoch 1: loss 1.0455  dev macro F1 51.1  acc 52.6  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]
+epoch 2: loss 0.6247  dev macro F1 66.2  acc 68.1  (11s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.38s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.38s/it]
+epoch 3: loss 0.2824  dev macro F1 67.9  acc 69.0  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.33s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.33s/it]
+epoch 4: loss 0.1494  dev macro F1 74.2  acc 75.9  (11s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.34s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.34s/it]
+epoch 5: loss 0.0571  dev macro F1 74.4  acc 75.9  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.52s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.52s/it]
+best dev macro F1 74.4 at epoch 5; checkpoint in checkpoints/roberta-large-mnli_seed1
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5994.00it/s]
+dev: macro F1 74.4 -> output/strong_roberta-large-mnli_seed1_dev.jsonl
+test: macro F1 73.4 -> output/strong_roberta-large-mnli_seed1_test.jsonl
++ python code/strong_baseline.py train --model roberta-base --lr 2e-5 --epochs 5 --seed 1 --test
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 6657.89it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 0, 'Refutes': 1, 'NEI': 2}
+truncated to 512 tokens: train 172/803, dev 22/116
+epoch 1: loss 1.0894  dev macro F1 16.5  acc 32.8  (6s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]
+epoch 2: loss 1.0465  dev macro F1 32.3  acc 44.0  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.05it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.05it/s]
+epoch 3: loss 0.9945  dev macro F1 45.5  acc 61.2  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.20it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.20it/s]
+epoch 4: loss 0.8196  dev macro F1 48.2  acc 64.7  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.00s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.00s/it]
+epoch 5: loss 0.6881  dev macro F1 56.4  acc 63.8  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.14it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.14it/s]
+best dev macro F1 56.4 at epoch 5; checkpoint in checkpoints/roberta-base_seed1
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 5866.98it/s]
+dev: macro F1 56.4 -> output/strong_roberta-base_seed1_dev.jsonl
+test: macro F1 53.9 -> output/strong_roberta-base_seed1_test.jsonl
++ for seed in 1 2 3
++ python code/strong_baseline.py train --model roberta-large-mnli --lr 2e-5 --epochs 5 --seed 2 --test
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5490.60it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+/content/m2/code/strong_baseline.py:226: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 2, 'Refutes': 0, 'NEI': 1}
+truncated to 512 tokens: train 172/803, dev 22/116
+epoch 1: loss 1.0691  dev macro F1 67.0  acc 66.4  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.91s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.91s/it]
+epoch 2: loss 0.5858  dev macro F1 70.4  acc 71.6  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.38s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.38s/it]
+epoch 3: loss 0.2379  dev macro F1 74.5  acc 76.7  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.42s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.42s/it]
+epoch 4: loss 0.1252  dev macro F1 75.6  acc 77.6  (11s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.26s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.26s/it]
+epoch 5: loss 0.0546  dev macro F1 75.3  acc 76.7  (12s)
+best dev macro F1 75.6 at epoch 4; checkpoint in checkpoints/roberta-large-mnli_seed2
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5310.97it/s]
+dev: macro F1 75.6 -> output/strong_roberta-large-mnli_seed2_dev.jsonl
+test: macro F1 76.4 -> output/strong_roberta-large-mnli_seed2_test.jsonl
++ python code/strong_baseline.py train --model roberta-base --lr 2e-5 --epochs 5 --seed 2 --test
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 6951.22it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 0, 'Refutes': 1, 'NEI': 2}
+truncated to 512 tokens: train 172/803, dev 22/116
+epoch 1: loss 1.0807  dev macro F1 33.7  acc 53.4  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.63it/s]
+epoch 2: loss 1.0472  dev macro F1 31.1  acc 36.2  (5s)
+epoch 3: loss 0.9201  dev macro F1 56.6  acc 60.3  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.02s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.02s/it]
+epoch 4: loss 0.7406  dev macro F1 42.5  acc 56.9  (5s)
+epoch 5: loss 0.6068  dev macro F1 52.1  acc 62.9  (5s)
+best dev macro F1 56.6 at epoch 3; checkpoint in checkpoints/roberta-base_seed2
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6476.87it/s]
+dev: macro F1 56.6 -> output/strong_roberta-base_seed2_dev.jsonl
+test: macro F1 53.6 -> output/strong_roberta-base_seed2_test.jsonl
++ for seed in 1 2 3
++ python code/strong_baseline.py train --model roberta-large-mnli --lr 2e-5 --epochs 5 --seed 3 --test
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 6929.85it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 2, 'Refutes': 0, 'NEI': 1}
+truncated to 512 tokens: train 172/803, dev 22/116
+epoch 1: loss 1.0444  dev macro F1 60.3  acc 61.2  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]
+epoch 2: loss 0.5927  dev macro F1 72.5  acc 74.1  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.54s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.54s/it]
+epoch 3: loss 0.2472  dev macro F1 74.2  acc 75.9  (11s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.62s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.62s/it]
+epoch 4: loss 0.0829  dev macro F1 76.4  acc 77.6  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.41s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.41s/it]
+epoch 5: loss 0.0558  dev macro F1 77.5  acc 78.4  (12s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.41s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.41s/it]
+best dev macro F1 77.5 at epoch 5; checkpoint in checkpoints/roberta-large-mnli_seed3
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights: 100%|██████████| 393/393 [00:00<00:00, 6192.31it/s]
+dev: macro F1 77.5 -> output/strong_roberta-large-mnli_seed3_dev.jsonl
+test: macro F1 73.6 -> output/strong_roberta-large-mnli_seed3_test.jsonl
++ python code/strong_baseline.py train --model roberta-base --lr 2e-5 --epochs 5 --seed 3 --test
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 5530.16it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 0, 'Refutes': 1, 'NEI': 2}
+truncated to 512 tokens: train 172/803, dev 22/116
+epoch 1: loss 1.0754  dev macro F1 21.2  acc 46.6  (6s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.62it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.62it/s]
+epoch 2: loss 1.0478  dev macro F1 28.6  acc 39.7  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.08it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.08it/s]
+epoch 3: loss 0.9948  dev macro F1 39.8  acc 50.9  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.02it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.02it/s]
+epoch 4: loss 0.8941  dev macro F1 49.4  acc 66.4  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.07it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.07it/s]
+epoch 5: loss 0.7131  dev macro F1 54.0  acc 62.1  (5s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.10it/s]
+best dev macro F1 54.0 at epoch 5; checkpoint in checkpoints/roberta-base_seed3
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6015.94it/s]
+dev: macro F1 54.0 -> output/strong_roberta-base_seed3_dev.jsonl
+test: macro F1 53.4 -> output/strong_roberta-base_seed3_test.jsonl
++ echo ALL_DONE
+ALL_DONE

@@ -1,0 +1,175 @@
+{
+  "gold": "data/pairs_test.jsonl",
+  "pred": "output/zeroshot_roberta-large-mnli_test.jsonl",
+  "n": 339,
+  "accuracy": 0.4218289085545723,
+  "macro_f1": 0.36803896928352503,
+  "per_label": {
+    "Supports": {
+      "precision": 0.44,
+      "recall": 0.07971014492753623,
+      "f1": 0.13496932515337423,
+      "support": 138
+    },
+    "Refutes": {
+      "precision": 0.4666666666666667,
+      "recall": 0.39436619718309857,
+      "f1": 0.4274809160305343,
+      "support": 71
+    },
+    "NEI": {
+      "precision": 0.4094488188976378,
+      "recall": 0.8,
+      "f1": 0.5416666666666666,
+      "support": 130
+    }
+  },
+  "confusion": {
+    "Supports": {
+      "Supports": 11,
+      "Refutes": 15,
+      "NEI": 112
+    },
+    "Refutes": {
+      "Supports": 5,
+      "Refutes": 28,
+      "NEI": 38
+    },
+    "NEI": {
+      "Supports": 9,
+      "Refutes": 17,
+      "NEI": 104
+    }
+  },
+  "by": {
+    "field": "train_abstract_overlap",
+    "groups": {
+      "diff_label": {
+        "n": 87,
+        "accuracy": 0.2413793103448276,
+        "macro_f1": 0.23657496955369295,
+        "per_label": {
+          "Supports": {
+            "precision": 0.5,
+            "recall": 0.022222222222222223,
+            "f1": 0.0425531914893617,
+            "support": 45
+          },
+          "Refutes": {
+            "precision": 0.5909090909090909,
+            "recall": 0.3939393939393939,
+            "f1": 0.4727272727272727,
+            "support": 33
+          },
+          "NEI": {
+            "precision": 0.1111111111111111,
+            "recall": 0.7777777777777778,
+            "f1": 0.19444444444444445,
+            "support": 9
+          }
+        },
+        "confusion": {
+          "Supports": {
+            "Supports": 1,
+            "Refutes": 7,
+            "NEI": 37
+          },
+          "Refutes": {
+            "Supports": 1,
+            "Refutes": 13,
+            "NEI": 19
+          },
+          "NEI": {
+            "Supports": 0,
+            "Refutes": 2,
+            "NEI": 7
+          }
+        }
+      },
+      "same_label": {
+        "n": 116,
+        "accuracy": 0.5603448275862069,
+        "macro_f1": 0.4113355780022447,
+        "per_label": {
+          "Supports": {
+            "precision": 0.36363636363636365,
+            "recall": 0.10810810810810811,
+            "f1": 0.16666666666666669,
+            "support": 37
+          },
+          "Refutes": {
+            "precision": 0.36363636363636365,
+            "recall": 0.36363636363636365,
+            "f1": 0.36363636363636365,
+            "support": 11
+          },
+          "NEI": {
+            "precision": 0.6063829787234043,
+            "recall": 0.8382352941176471,
+            "f1": 0.7037037037037038,
+            "support": 68
+          }
+        },
+        "confusion": {
+          "Supports": {
+            "Supports": 4,
+            "Refutes": 1,
+            "NEI": 32
+          },
+          "Refutes": {
+            "Supports": 2,
+            "Refutes": 4,
+            "NEI": 5
+          },
+          "NEI": {
+            "Supports": 5,
+            "Refutes": 6,
+            "NEI": 57
+          }
+        }
+      },
+      "unseen": {
+        "n": 136,
+        "accuracy": 0.41911764705882354,
+        "macro_f1": 0.37240377632534494,
+        "per_label": {
+          "Supports": {
+            "precision": 0.5,
+            "recall": 0.10714285714285714,
+            "f1": 0.17647058823529413,
+            "support": 56
+          },
+          "Refutes": {
+            "precision": 0.4074074074074074,
+            "recall": 0.4074074074074074,
+            "f1": 0.4074074074074074,
+            "support": 27
+          },
+          "NEI": {
+            "precision": 0.41237113402061853,
+            "recall": 0.7547169811320755,
+            "f1": 0.5333333333333333,
+            "support": 53
+          }
+        },
+        "confusion": {
+          "Supports": {
+            "Supports": 6,
+            "Refutes": 7,
+            "NEI": 43
+          },
+          "Refutes": {
+            "Supports": 2,
+            "Refutes": 11,
+            "NEI": 14
+          },
+          "NEI": {
+            "Supports": 4,
+            "Refutes": 9,
+            "NEI": 40
+          }
+        }
+      }
+    }
+  }
+}

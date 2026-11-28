@@ -1,0 +1,175 @@
+{
+  "gold": "data/pairs_test.jsonl",
+  "pred": "output/simple_baseline_test.jsonl",
+  "n": 339,
+  "accuracy": 0.3834808259587021,
+  "macro_f1": 0.1847903340440654,
+  "per_label": {
+    "Supports": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 138
+    },
+    "Refutes": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 71
+    },
+    "NEI": {
+      "precision": 0.3834808259587021,
+      "recall": 1.0,
+      "f1": 0.5543710021321961,
+      "support": 130
+    }
+  },
+  "confusion": {
+    "Supports": {
+      "Supports": 0,
+      "Refutes": 0,
+      "NEI": 138
+    },
+    "Refutes": {
+      "Supports": 0,
+      "Refutes": 0,
+      "NEI": 71
+    },
+    "NEI": {
+      "Supports": 0,
+      "Refutes": 0,
+      "NEI": 130
+    }
+  },
+  "by": {
+    "field": "train_abstract_overlap",
+    "groups": {
+      "diff_label": {
+        "n": 87,
+        "accuracy": 0.10344827586206896,
+        "macro_f1": 0.0625,
+        "per_label": {
+          "Supports": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 45
+          },
+          "Refutes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 33
+          },
+          "NEI": {
+            "precision": 0.10344827586206896,
+            "recall": 1.0,
+            "f1": 0.1875,
+            "support": 9
+          }
+        },
+        "confusion": {
+          "Supports": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 45
+          },
+          "Refutes": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 33
+          },
+          "NEI": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 9
+          }
+        }
+      },
+      "same_label": {
+        "n": 116,
+        "accuracy": 0.5862068965517241,
+        "macro_f1": 0.24637681159420288,
+        "per_label": {
+          "Supports": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 37
+          },
+          "Refutes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 11
+          },
+          "NEI": {
+            "precision": 0.5862068965517241,
+            "recall": 1.0,
+            "f1": 0.7391304347826086,
+            "support": 68
+          }
+        },
+        "confusion": {
+          "Supports": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 37
+          },
+          "Refutes": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 11
+          },
+          "NEI": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 68
+          }
+        }
+      },
+      "unseen": {
+        "n": 136,
+        "accuracy": 0.3897058823529412,
+        "macro_f1": 0.1869488536155203,
+        "per_label": {
+          "Supports": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 56
+          },
+          "Refutes": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 27
+          },
+          "NEI": {
+            "precision": 0.3897058823529412,
+            "recall": 1.0,
+            "f1": 0.5608465608465609,
+            "support": 53
+          }
+        },
+        "confusion": {
+          "Supports": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 56
+          },
+          "Refutes": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 27
+          },
+          "NEI": {
+            "Supports": 0,
+            "Refutes": 0,
+            "NEI": 53
+          }
+        }
+      }
+    }
+  }
+}

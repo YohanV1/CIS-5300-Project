@@ -1,0 +1,39 @@
+{
+  "dataset": "SciFact",
+  "source_url": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+  "source_archive_sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+  "local_split_seed": 5300,
+  "local_train": "709 claims selected from original train 809",
+  "local_dev": "100 claims selected from original train 809",
+  "local_test": "original labeled SciFact dev 300",
+  "official_hidden_label_test": "300 unlabeled claims; intentionally excluded",
+  "counts": {
+    "train": 709,
+    "dev": 100,
+    "test": 300,
+    "corpus": 5183
+  },
+  "cited_pair_label_counts": {
+    "train": {
+      "SUPPORT": 316,
+      "CONTRADICT": 170,
+      "NEI": 317
+    },
+    "dev": {
+      "SUPPORT": 54,
+      "CONTRADICT": 24,
+      "NEI": 38
+    },
+    "test": {
+      "SUPPORT": 138,
+      "CONTRADICT": 71,
+      "NEI": 131
+    }
+  },
+  "files_sha256": {
+    "claims_train.jsonl": "533ad653f24ee8a980a4fdd8be829f552e7d9bcefdb869a32bbc4430445a64e3",
+    "claims_dev.jsonl": "e42d95f54d66c9f1098832e5a03c44d431be455e68e970d286c810cf1da71c85",
+    "claims_test.jsonl": "87c97d35c030f0f5548c5effca72c6dcd2962f9290ca87de0aaebd5725070825",
+    "corpus.jsonl": "db674e272b2e32d47bb288874becf5d81d50ef0ce22fa28547606247cf3d5fbf"
+  }
+}

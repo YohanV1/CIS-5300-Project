@@ -1,0 +1,118 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-2em}Do Scientific Claim Verifiers Read the Evidence?\\\large CIS 5300 Milestone 2: Evaluation and Baselines}
+\author{Binoy Patel, Amogh Channashetti, Yohan Vergis Vinu}
+\date{November 18, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{Task and Data}
+Each example pairs a scientific claim with one abstract the claim cites. The system predicts
+\textbf{Supports}, \textbf{Refutes}, or \textbf{NEI} (Not Enough Info). We use SciFact
+\cite{wadden2020} with the local splits from Milestone 1: 803 train, 116 dev, and 339 test pairs.
+The test set has one pair fewer than we reported in M1. Official claim 1245 lists the same
+abstract twice, and M1 counted that NEI pair twice; we now keep it once.
+\texttt{code/prepare\_scifact.py} rebuilds the splits from the official release, and the files it
+writes match the SHA-256 checksums we recorded in M1.
+
+\section*{Evaluation Metric}
+Our main metric is macro F1 over the three labels. For each label $c$,
+\[
+P_c = \frac{TP_c}{TP_c + FP_c}, \qquad R_c = \frac{TP_c}{TP_c + FN_c}, \qquad
+F1_c = \frac{2P_cR_c}{P_c + R_c}, \qquad
+\text{Macro F1} = \frac{1}{3}\sum_{c} F1_c .
+\]
+We also report accuracy and per-label scores. We use macro F1 because the labels are not
+balanced: Refutes is only 21\% of test pairs. Accuracy can look fine while Refutes is handled
+badly, and Refutes is the label our planned claim edits (negation, flipping a direction) will
+create. Our score is not the same as SciFact's official abstract-level metric, which gives no
+credit for NEI and, in its Label+Rationale form, also requires the right evidence sentences.
+\texttt{code/score.py} matches scikit-learn on 500 random test cases.
+
+\section*{Simple Baseline}
+The majority class baseline predicts the most common training label for every pair. That label
+is NEI, but only by one example (317 NEI vs.\ 316 Supports). On test it gets 38.3\% accuracy
+(130/339) and 18.5 macro F1, since it scores 0 on Supports and Refutes.
+
+\section*{Strong Baseline}
+We fine-tune RoBERTa on the claim (segment 1) and the title plus full abstract (segment 2):
+\[
+p(y \mid \text{claim}, \text{abstract}) = \mathrm{softmax}(W\,h_{\text{[CLS]}} + b),
+\qquad y \in \{\text{Supports}, \text{Refutes}, \text{NEI}\},
+\]
+trained with cross-entropy. Our main model starts from \texttt{roberta-large-mnli} \cite{liu2019},
+RoBERTa-large already fine-tuned on MultiNLI \cite{williams2018}. This mirrors VeriSci's use of
+extra training data, since SciFact is small. As a smaller check we also fine-tune
+\texttt{roberta-base} with a new 3-way head. We map Supports, Refutes, and NEI onto the model's entailment, contradiction, and
+neutral outputs, reading the indices from the model config. This also lets us run the model
+zero-shot. Unlike VeriSci \cite{wadden2020}, which first selects evidence sentences and then
+labels only those, our model reads the whole abstract and predicts only the label, closer to
+MultiVerS \cite{wadden2022}. This means our model is not a reproduction of VeriSci, and our
+scores cannot be compared with its published numbers. Inputs are cut to 512 tokens, cutting
+only the abstract; this affects 18\% of test pairs. We train with AdamW (learning rate
+$2{\times}10^{-5}$, chosen over $10^{-5}$ on dev), linear warmup and decay, 16 pairs per update,
+and 5 epochs, keeping the epoch with the best dev macro F1. We report the mean and standard
+deviation over 3 seeds. All settings were chosen on dev; we scored test only after fixing them.
+
+\section*{Results}
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+System & Dev F1 & Test F1 & Test acc. & F1 Sup. & F1 Ref. & F1 NEI \\
+\midrule
+Majority class (NEI) & 16.5 & 18.5 & 38.3 & 0.0 & 0.0 & 55.4 \\
+roberta-large-mnli, zero-shot & 35.6 & 36.8 & 42.2 & 13.5 & 42.7 & 54.2 \\
+roberta-base, fine-tuned & 55.7\,$\pm$\,1.4 & 53.6\,$\pm$\,0.2 & 61.7\,$\pm$\,2.1 & 61.7 & 21.6 & 77.6 \\
+roberta-large-mnli, fine-tuned & \textbf{75.9\,$\pm$\,1.6} & \textbf{74.4\,$\pm$\,1.7} & \textbf{76.2\,$\pm$\,1.7} & \textbf{75.7} & \textbf{64.1} & \textbf{83.5} \\
+\bottomrule
+\end{tabular}
+\caption{Macro F1, accuracy, and per-label F1. Fine-tuned rows are the mean $\pm$ standard
+deviation over 3 seeds (per-label F1 is the mean). Dev has 116 pairs and test has 339.}
+\end{table}
+
+\textbf{What the errors look like.} Summed over 3 seeds, the fine-tuned large model makes 242
+test errors, and almost half (111) are Supports and Refutes swapped: it treats the abstract as
+relevant but gets the direction of the finding wrong. This is the error type our planned claim
+edits target. The zero-shot model fails differently: it labels 112 of 138 Supports pairs as NEI.
+Refutes is the weakest label for both fine-tuned models, which supports our choice of macro F1.
+
+\textbf{A first look at our research question.} 203 of the 339 test pairs use an abstract that
+also appears in a training pair, with a different claim. In 87 of them, every training pair on
+that abstract has a different label. 67 of these 87 are a Supports/Refutes flip, often a near
+copy of the test claim, e.g.\ ``The risk of \emph{male} prisoners harming themselves is ten times
+that of \emph{female} prisoners'' (test, Refutes) vs.\ the same claim with the sexes swapped
+(train, Supports). The fine-tuned large model gets 93.7\% of pairs right when training saw the
+abstract with the same label, 72.1\% when the abstract is new, and 59.4\% when training saw it
+only with a different label. These groups have different label mixes, so we also compared
+within each gold label: for Supports, accuracy is 96\% / 71\% / 55\% across the three groups, and
+for NEI it is 97\% / 77\% / 41\% (only 9 NEI pairs are in the last group). The zero-shot model,
+which never saw our training data, shows no such pattern. When the fine-tuned model is wrong on
+the different-label group, it predicts the label of the most similar training claim on that
+abstract in 88\% of cases (93 of 106). The same model's errors on unseen abstracts would predict
+46\%, so this is not just its usual Supports/Refutes confusion. For the zero-shot model the two
+rates are 29\% and 26\%. This suggests the fine-tuned model partly recalls what it saw with an
+abstract instead of reading the new claim against it. The evidence so far is correlational and
+some groups are small. Next we will test it directly by changing the training data (removing or
+adding pairs that share an abstract with test pairs) and with our claim edits.
+
+\begin{thebibliography}{9}\small
+\bibitem{wadden2020} D.~Wadden, S.~Lin, K.~Lo, L.~L.~Wang, M.~van Zuylen, A.~Cohan, and H.~Hajishirzi.
+Fact or Fiction: Verifying Scientific Claims. \emph{EMNLP}, 2020.
+\bibitem{wadden2022} D.~Wadden, K.~Lo, L.~L.~Wang, A.~Cohan, I.~Beltagy, and H.~Hajishirzi.
+MultiVerS: Improving Scientific Claim Verification with Weak Supervision and Full-Document Context.
+\emph{Findings of NAACL}, 2022.
+\bibitem{liu2019} Y.~Liu et al. RoBERTa: A Robustly Optimized BERT Pretraining Approach. \emph{arXiv:1907.11692}, 2019.
+\bibitem{williams2018} A.~Williams, N.~Nangia, and S.~Bowman. A Broad-Coverage Challenge Corpus for
+Sentence Understanding through Inference. \emph{NAACL}, 2018.
+\end{thebibliography}
+\end{document}

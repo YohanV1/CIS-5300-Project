@@ -57,3 +57,35 @@ nearest train claim's label falls from 89% (`randdrop`) to 58% (`nooverlap`), ag
 expected from the models' errors on unseen abstracts. Refutes accuracy stays at about 55–62% in
 every group and setting. The `t4full` runs match Milestone 2 (74.4 ± 1.7), so the T4 setup did
 not change the baseline.
+
+## Edit pilot
+
+We edit test claims in three ways and check whether the model's prediction changes when the label
+should change (negation, swap) and stays put when it should not (paraphrase). Grace suggested about
+50 edits per type for the pilot.
+
+```
+code/make_edit_sheet.py    picks the test pairs and writes edits/edit_sheet.csv (already run)
+edits/GUIDELINES.md        how to edit and label each type: read this first
+edits/edit_sheet.csv       the sheet to fill in, rows assigned to Amogh, Binoy, Yohan
+code/build_edit_pairs.py   checks the filled-in sheet and writes data/pairs_edits.jsonl
+```
+
+| Edit type | Rows | Seen / unseen abstract | Source labels |
+| --- | ---: | --- | --- |
+| negation | 66 | 33 / 33 | Supports 46, Refutes 20 |
+| paraphrase | 64 | 33 / 31 | Supports 31, Refutes 7, NEI 26 |
+| swap | 59 | 36 / 23 | Supports 33, Refutes 26 |
+
+Swap only uses claims with a comparison or direction word, so there are fewer of them and they lean
+towards seen abstracts. Each claim is used at most once across all three types.
+
+Workflow:
+
+1. Import `edits/edit_sheet.csv` into a shared Google Sheet and fill in your rows following
+   `edits/GUIDELINES.md`.
+2. Download it as CSV over `edits/edit_sheet.csv` and run
+   `python code/build_edit_pairs.py`. It prints progress per annotator and lists any rows to fix.
+3. Predict on `data/pairs_edits.jsonl` with the full-data checkpoint saved on Drive
+   (`checkpoint_roberta-large-mnli_seed1_t4full`), and compare with that run's predictions on the
+   original test pairs (`output/strong_roberta-large-mnli_seed1_t4full_test.jsonl`).

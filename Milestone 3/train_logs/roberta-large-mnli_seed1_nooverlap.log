@@ -1,0 +1,44 @@
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5789.39it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 2, 'Refutes': 0, 'NEI': 1}
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+truncated to 512 tokens: train 118/552, dev 22/116
+/content/CIS-5300-Project/Milestone 2/code/strong_baseline.py:226: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+epoch 1: loss 1.0444  dev macro F1 56.2  acc 56.9  (51s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.01s/it]
+Writing model shards: 100%|██████████| 1/1 [00:09<00:00,  9.01s/it]
+epoch 2: loss 0.6698  dev macro F1 69.5  acc 69.8  (51s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.25s/it]
+Writing model shards: 100%|██████████| 1/1 [00:06<00:00,  6.25s/it]
+epoch 3: loss 0.3185  dev macro F1 73.7  acc 74.1  (50s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:10<00:00, 10.66s/it]
+Writing model shards: 100%|██████████| 1/1 [00:10<00:00, 10.66s/it]
+epoch 4: loss 0.1282  dev macro F1 76.6  acc 77.6  (51s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.98s/it]
+Writing model shards: 100%|██████████| 1/1 [00:13<00:00, 13.98s/it]
+epoch 5: loss 0.0531  dev macro F1 75.8  acc 77.6  (51s)
+best dev macro F1 76.6 at epoch 4; checkpoint in /content/checkpoints/roberta-large-mnli_seed1_nooverlap
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights:  99%|█████████▉| 389/393 [00:00<00:00, 3886.49it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 3899.47it/s]
+dev: macro F1 76.6 -> /content/CIS-5300-Project/Milestone 3/output/strong_roberta-large-mnli_seed1_nooverlap_dev.jsonl
+test: macro F1 71.6 -> /content/CIS-5300-Project/Milestone 3/output/strong_roberta-large-mnli_seed1_nooverlap_test.jsonl

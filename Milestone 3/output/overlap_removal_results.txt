@@ -1,0 +1,28 @@
+Macro F1 / accuracy (%), mean ± sd over seeds 1 2 3
+setting                           dev F1                   test all                test unseen            test same_label            test diff_label
+full train (t4full)           77.0 ± 1.1   73.7 ± 0.2 /  75.7 ± 0.2   71.4 ± 1.2 /  72.8 ± 1.5   83.6 ± 6.0 /  91.1 ± 4.4   55.0 ± 4.6 /  59.8 ± 5.0
+random removal (randdrop)     75.1 ± 1.0   69.4 ± 2.7 /  71.6 ± 2.6   65.3 ± 2.8 /  66.7 ± 3.7   89.4 ± 0.7 /  94.0 ± 0.9   46.5 ± 3.5 /  49.4 ± 4.6
+overlap removed (nooverlap)   74.6 ± 1.8   69.0 ± 2.7 /  71.2 ± 1.5   66.7 ± 1.5 /  68.6 ± 1.5   69.2 ± 2.6 /  77.9 ± 1.8   59.6 ± 5.8 /  66.3 ± 6.7
+
+Label mix per group
+  unseen     Supports=56  Refutes=27  NEI=53
+  same_label Supports=37  Refutes=11  NEI=68
+  diff_label Supports=45  Refutes=33  NEI=9
+
+Accuracy (%) per gold label and group, mean over seeds
+  system                           label               unseen       same_label       diff_label
+  full train (t4full)              Supports        82 (n= 56)       95 (n= 37)       61 (n= 45)
+  full train (t4full)              Refutes         62 (n= 27)       58 (n= 11)       62 (n= 33)
+  full train (t4full)              NEI             69 (n= 53)       95 (n= 68)       48 (n=  9)
+  random removal (randdrop)        Supports        64 (n= 56)       95 (n= 37)       46 (n= 45)
+  random removal (randdrop)        Refutes         57 (n= 27)       70 (n= 11)       55 (n= 33)
+  random removal (randdrop)        NEI             74 (n= 53)       98 (n= 68)       48 (n=  9)
+  overlap removed (nooverlap)      Supports        71 (n= 56)       84 (n= 37)       73 (n= 45)
+  overlap removed (nooverlap)      Refutes         56 (n= 27)       48 (n= 11)       59 (n= 33)
+  overlap removed (nooverlap)      NEI             72 (n= 53)       79 (n= 68)       59 (n=  9)
+
+diff_label errors whose prediction equals the nearest train claim's label
+  (expected = what the model's error pattern on unseen abstracts would predict)
+  full train (t4full)              33/37  34/38  24/30  total 91/105 = 87%  expected 53.7 = 51%
+  random removal (randdrop)        36/40  42/44  39/48  total 117/132 = 89%  expected 62.5 = 47%
+  overlap removed (nooverlap)      14/25  22/36  15/27  total 51/88 = 58%  expected 40.7 = 46%

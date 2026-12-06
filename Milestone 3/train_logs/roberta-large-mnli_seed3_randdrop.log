@@ -1,0 +1,37 @@
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 4196.81it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 2, 'Refutes': 0, 'NEI': 1}
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+truncated to 512 tokens: train 110/552, dev 22/116
+epoch 1: loss 1.0680  dev macro F1 63.1  acc 62.9  (48s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [01:09<00:00, 69.51s/it]
+Writing model shards: 100%|██████████| 1/1 [01:09<00:00, 69.51s/it]
+epoch 2: loss 0.6053  dev macro F1 72.5  acc 73.3  (48s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:27<00:00, 27.34s/it]
+Writing model shards: 100%|██████████| 1/1 [00:27<00:00, 27.34s/it]
+epoch 3: loss 0.2329  dev macro F1 74.0  acc 74.1  (48s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:19<00:00, 19.30s/it]
+Writing model shards: 100%|██████████| 1/1 [00:19<00:00, 19.30s/it]
+epoch 4: loss 0.1120  dev macro F1 73.3  acc 74.1  (49s)
+epoch 5: loss 0.0498  dev macro F1 73.1  acc 74.1  (50s)
+best dev macro F1 74.0 at epoch 3; checkpoint in /content/checkpoints/roberta-large-mnli_seed3_randdrop
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 4016.29it/s]
+dev: macro F1 74.0 -> /content/CIS-5300-Project/Milestone 3/output/strong_roberta-large-mnli_seed3_randdrop_dev.jsonl
+test: macro F1 67.5 -> /content/CIS-5300-Project/Milestone 3/output/strong_roberta-large-mnli_seed3_randdrop_test.jsonl

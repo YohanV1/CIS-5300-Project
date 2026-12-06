@@ -38,3 +38,22 @@ lose the same amount of training data.
    (about an hour). Finished runs are saved to `MyDrive/cis5300_overlap_removal` and skipped
    if the notebook is re-run after a disconnect.
 3. Download the prediction files into `output/` and the logs into `train_logs/`.
+4. `python code/analyze_overlap_removal.py > output/overlap_removal_results.txt`
+
+### Results
+
+Test accuracy (%), mean over seeds 1–3 (full tables in `output/overlap_removal_results.txt`):
+
+| Setting | Test macro F1 | unseen | same_label | diff_label |
+| --- | ---: | ---: | ---: | ---: |
+| full train (`t4full`) | 73.7 ± 0.2 | 72.8 | 91.1 | 59.8 |
+| random removal (`randdrop`) | 69.4 ± 2.7 | 66.7 | 94.0 | 49.4 |
+| overlap removed (`nooverlap`) | 69.0 ± 2.7 | 68.6 | 77.9 | 66.3 |
+
+The two 552-pair settings have the same overall score, but removing the overlapping pairs shrinks
+the gap between `same_label` and `diff_label` from 45 to 12 points, and `diff_label` accuracy
+moves up to about the `unseen` level. The share of wrong `diff_label` predictions that repeat the
+nearest train claim's label falls from 89% (`randdrop`) to 58% (`nooverlap`), against about 46%
+expected from the models' errors on unseen abstracts. Refutes accuracy stays at about 55–62% in
+every group and setting. The `t4full` runs match Milestone 2 (74.4 ± 1.7), so the T4 setup did
+not change the baseline.

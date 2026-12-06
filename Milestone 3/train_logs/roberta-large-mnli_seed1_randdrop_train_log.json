@@ -1,0 +1,70 @@
+{
+  "args": {
+    "mode": "train",
+    "max_len": 512,
+    "evidence": "full",
+    "eval_batch_size": 16,
+    "device": "auto",
+    "fp16": true,
+    "limit": null,
+    "model": "roberta-large-mnli",
+    "train": "/content/CIS-5300-Project/Milestone 3/data/pairs_train_randdrop_s1.jsonl",
+    "dev": "/content/CIS-5300-Project/Milestone 2/data/pairs_dev.jsonl",
+    "test_file": "/content/CIS-5300-Project/Milestone 2/data/pairs_test.jsonl",
+    "test": true,
+    "lr": 2e-05,
+    "epochs": 5,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "seed": 1,
+    "grad_checkpointing": false,
+    "tag": "randdrop",
+    "checkpoint_dir": "/content/checkpoints",
+    "output_dir": "/content/CIS-5300-Project/Milestone 3/output"
+  },
+  "label_index": {
+    "Supports": 2,
+    "Refutes": 0,
+    "NEI": 1
+  },
+  "truncated": {
+    "train": 118,
+    "dev": 22
+  },
+  "best_epoch": 5,
+  "best_dev_macro_f1": 0.7575170989805136,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0512849282527315,
+      "dev_macro_f1": 0.4500970838550456,
+      "dev_accuracy": 0.5689655172413793
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.724527511043825,
+      "dev_macro_f1": 0.6990211929970966,
+      "dev_accuracy": 0.7155172413793104
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3185594876607259,
+      "dev_macro_f1": 0.7141237673732431,
+      "dev_accuracy": 0.7327586206896551
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.15128031157065128,
+      "dev_macro_f1": 0.7245776478232618,
+      "dev_accuracy": 0.7413793103448276
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0890862682591314,
+      "dev_macro_f1": 0.7575170989805136,
+      "dev_accuracy": 0.7672413793103449
+    }
+  ]
+}

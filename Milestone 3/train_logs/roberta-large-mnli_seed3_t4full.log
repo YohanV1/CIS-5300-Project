@@ -1,0 +1,35 @@
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 5281.55it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large-mnli
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+device=cuda fp16=True label mapping (ours -> model index): {'Supports': 2, 'Refutes': 0, 'NEI': 1}
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (641 > 512). Running this sequence through the model will result in indexing errors
+truncated to 512 tokens: train 172/803, dev 22/116
+/content/CIS-5300-Project/Milestone 2/code/strong_baseline.py:226: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+epoch 1: loss 1.0374  dev macro F1 67.1  acc 68.1  (72s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [01:05<00:00, 65.26s/it]
+Writing model shards: 100%|██████████| 1/1 [01:05<00:00, 65.26s/it]
+epoch 2: loss 0.5835  dev macro F1 78.1  acc 79.3  (70s)
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [01:17<00:00, 77.48s/it]
+Writing model shards: 100%|██████████| 1/1 [01:17<00:00, 77.48s/it]
+epoch 3: loss 0.2494  dev macro F1 73.1  acc 74.1  (69s)
+epoch 4: loss 0.1153  dev macro F1 75.2  acc 75.9  (72s)
+epoch 5: loss 0.0444  dev macro F1 76.2  acc 76.7  (72s)
+best dev macro F1 78.1 at epoch 2; checkpoint in /content/checkpoints/roberta-large-mnli_seed3_t4full
+
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 393/393 [00:00<00:00, 14704.78it/s]
+dev: macro F1 78.1 -> /content/CIS-5300-Project/Milestone 3/output/strong_roberta-large-mnli_seed3_t4full_dev.jsonl
+test: macro F1 73.5 -> /content/CIS-5300-Project/Milestone 3/output/strong_roberta-large-mnli_seed3_t4full_test.jsonl

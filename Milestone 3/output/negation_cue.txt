@@ -1,0 +1,23 @@
+Label mix (%) of claims with and without a negation word
+  train with    negation  n=  84  Supports= 20  Refutes= 38  NEI= 42
+  train without negation  n= 719  Supports= 42  Refutes= 19  NEI= 39
+  test  with    negation  n=  35  Supports= 34  Refutes= 34  NEI= 31
+  test  without negation  n= 304  Supports= 41  Refutes= 19  NEI= 39
+
+nooverlap_seed1: predictions on negation edits
+  edited claim has negation, gold Supports n=13  predicted Supports=4  Refutes=4  NEI=5
+  edited claim has negation, gold Refutes  n=43  predicted Supports=1  Refutes=36  NEI=6
+  edited claim lacks negation, gold Supports n= 5  predicted Supports=3  Refutes=0  NEI=2
+  edited claim lacks negation, gold Refutes  n= 1  predicted Supports=1  Refutes=0  NEI=0
+
+randdrop_seed1: predictions on negation edits
+  edited claim has negation, gold Supports n=13  predicted Supports=5  Refutes=6  NEI=2
+  edited claim has negation, gold Refutes  n=43  predicted Supports=2  Refutes=37  NEI=4
+  edited claim lacks negation, gold Supports n= 5  predicted Supports=2  Refutes=0  NEI=3
+  edited claim lacks negation, gold Refutes  n= 1  predicted Supports=0  Refutes=1  NEI=0
+
+t4full_seed1: predictions on negation edits
+  edited claim has negation, gold Supports n=13  predicted Supports=2  Refutes=9  NEI=2
+  edited claim has negation, gold Refutes  n=43  predicted Supports=1  Refutes=39  NEI=3
+  edited claim lacks negation, gold Supports n= 5  predicted Supports=3  Refutes=0  NEI=2
+  edited claim lacks negation, gold Refutes  n= 1  predicted Supports=0  Refutes=1  NEI=0

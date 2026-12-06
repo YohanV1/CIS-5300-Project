@@ -94,6 +94,30 @@ Workflow:
 5. Put the downloaded `edits_*.jsonl` files into `output/edit_pilot/` and run
    `python code/analyze_edits.py --pred-dir output/edit_pilot > output/edit_pilot_results.txt`.
 
+### Results
+
+176 edits (62 negation, 62 paraphrase, 52 swap). Full tables in `output/edit_pilot_results.txt`
+and `output/negation_cue.txt`. Full-data model (`t4full`, seed 1; its predictions on the original
+test pairs match the training run exactly):
+
+| Edit | n | Acc. on edits | Prediction changed | Stuck on old label |
+| --- | ---: | ---: | ---: | ---: |
+| paraphrase (label should stay) | 62 | 71.0 | 11.3 | – |
+| negation, Supports → Refutes | 44 | 90.9 | 88.6 | 2.3 |
+| negation, Refutes → Supports | 18 | 27.8 | 61.1 | 50.0 |
+| swap, direction (increase ↔ decrease) | 37 | 78.4 | 59.5 | 17.1 |
+| swap, entities (A vs B → B vs A) | 15 | 53.3 | 60.0 | 46.2 |
+
+- **Negation words act as a Refutes cue.** Train claims with a negation word are Refutes 38% of
+  the time vs 19% without one. When an edited claim contains a negation word but is actually
+  Supports, the model predicts Refutes for 9 of 13. The 91% on Supports → Refutes negations is
+  largely this cue, not reading.
+- **Word order is mostly ignored.** Direction swaps change a word and are handled fairly well;
+  entity swaps keep the same words in a different order and are often answered with the old label.
+- **Paraphrases are stable** (11% of predictions change).
+- Seen vs unseen abstracts and the `nooverlap` / `randdrop` models show no clear difference on the
+  edits; with one seed and ~30 pairs per group these comparisons are inconclusive.
+
 `analyze_edits.py` reports, per edit type and for seen vs unseen abstracts: accuracy on the
 originals and on the edits, how often both are right, how often the prediction changed, and how
 often a wrong prediction on a label-flipping edit is just the original label ("stuck"). It also

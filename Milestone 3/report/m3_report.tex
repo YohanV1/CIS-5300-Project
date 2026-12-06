@@ -1,0 +1,156 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\newcommand{\fillin}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\title{\vspace{-2em}Do Scientific Claim Verifiers Read the Evidence?\\\large CIS 5300 Milestone 3: Extensions}
+\author{Binoy Patel, Amogh Channashetti, Yohan Vergis Vinu}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{Overview}
+In Milestone 2 our strong baseline, \texttt{roberta-large-mnli} fine-tuned on the claim and the
+full abstract, reached 74.4 test macro F1 on SciFact \cite{wadden2020}. We also found that 203 of
+the 339 test pairs use an abstract that appears in training with a different claim, and that the
+model's accuracy depends strongly on what label training saw with that abstract. That evidence was
+correlational. This milestone tests it directly with two extensions. The main extension retrains
+the model without the overlapping abstracts (\S1). The second is the claim-edit pilot our mentor
+asked for (\S2): we change the claim and keep the abstract, and check whether the prediction
+changes when it should. All code, data, predictions and logs are in \texttt{Milestone 3/} of our
+repository.
+
+\section*{1. Main extension: removing the overlap}
+\textbf{Method.} We build three training sets from our 803 training pairs and train
+\texttt{roberta-large-mnli} on each with seeds 1--3, using the Milestone 2 settings (learning rate
+$2{\times}10^{-5}$, 5 epochs, best epoch on dev, 16 pairs per update). These runs used a Colab T4,
+so we used batches of 4 with 4 accumulation steps.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{Full}: all 803 pairs, retrained on the same hardware so all settings are comparable.
+\item \textbf{Overlap removed}: drop the 251 training pairs whose abstract appears in any test pair
+(99 Supports, 69 Refutes, 83 NEI), leaving 552.
+\item \textbf{Random removal} (control): drop 251 pairs with the same label mix, drawn only from
+pairs whose abstract is \emph{not} in test, with a different draw per seed. This loses the same
+amount of data but keeps all of the overlap.
+\end{itemize}
+Dev and test are unchanged. We score test with the Milestone 2 overlap groups, which describe the
+\emph{full} training set: \emph{unseen} (abstract in no training pair, $n{=}136$), \emph{same label}
+(some training pair on the abstract has the test pair's label, $n{=}116$), and \emph{different
+label} (the abstract is in training only with other labels, $n{=}87$). For the overlap-removed
+model, the last two groups are abstracts it never saw.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lccccc}
+\toprule
+Training set & Dev F1 & Test F1 & Acc.\ unseen & Acc.\ same label & Acc.\ different label \\
+\midrule
+Full (803) & 77.0\,$\pm$\,1.1 & 73.7\,$\pm$\,0.2 & 72.8\,$\pm$\,1.5 & 91.1\,$\pm$\,4.4 & 59.8\,$\pm$\,5.0 \\
+Random removal (552) & 75.1\,$\pm$\,1.0 & 69.4\,$\pm$\,2.7 & 66.7\,$\pm$\,3.7 & 94.0\,$\pm$\,0.9 & 49.4\,$\pm$\,4.6 \\
+Overlap removed (552) & 74.6\,$\pm$\,1.8 & 69.0\,$\pm$\,2.7 & 68.6\,$\pm$\,1.5 & 77.9\,$\pm$\,1.8 & 66.3\,$\pm$\,6.7 \\
+\bottomrule
+\end{tabular}
+\caption{Macro F1 and accuracy by overlap group (\%), mean $\pm$ SD over 3 seeds.}
+\end{table}
+
+\textbf{Results.} The full model on the T4 matches Milestone 2 (73.7 vs.\ 74.4 test F1). The two
+552-pair settings reach the same overall score (69.4 vs.\ 69.0), so any difference between them
+comes from \emph{which} pairs were removed, not how many. Removing the overlap lowers same-label
+accuracy from 94.0 to 77.9 and raises different-label accuracy from 49.4 to 66.3, close to the
+unseen level (68.6). The gap between the two groups shrinks from 45 to 12 points; the random
+control keeps it. We repeated the Milestone 2 error check: on wrong different-label predictions,
+how often does the model output the label of the most similar training claim on that abstract?
+It does so in 89\% of errors after random removal (117/132) but 58\% after overlap removal (51/88),
+against 47\% and 46\% expected from each model's own errors on unseen abstracts. Within each gold
+label the pattern is clearest for Supports (accuracy on different-label pairs 46\% with random
+removal vs.\ 73\% with overlap removed). Refutes is the exception again: its accuracy stays between
+48\% and 70\% in every group and setting, with no consistent effect of overlap. We conclude that
+much of the fine-tuned model's advantage on seen abstracts, and much of its failure on
+different-label pairs, comes from recalling the label it saw with the abstract rather than reading
+the new claim. The remaining 12-point gap and the 58\% vs.\ 46\% difference are not explained by
+overlap, which motivates \S2.
+
+\section*{2. Second extension: claim-edit pilot}
+\textbf{Data.} We sampled test pairs for three edit types, about half on abstracts seen in training
+and half on unseen ones, with each claim used at most once. Each edit changes the claim minimally
+and keeps the abstract:
+\emph{negation} (add or remove a negation; the label usually flips),
+\emph{swap} (exchange the two things a claim compares, or reverse a direction such as increase/decrease; the label usually flips), and
+\emph{paraphrase} (same meaning, e.g.\ active to passive; the label must stay).
+Every edited claim was labelled Supports, Refutes, or NEI against the abstract, not assumed to
+flip. \fillin{Describe how the edits and labels were produced and who reviewed them.}
+Of 189 sampled pairs we kept 176: 62 negation (44 Supports$\to$Refutes, 18 Refutes$\to$Supports),
+52 swap (37 direction, 15 entity swaps; 4 of the 52 keep their label), and 62 paraphrase. We skipped
+13 pairs where no clean edit or label was possible. Six of these were skipped because the
+\emph{original} SciFact label does not match its abstract (e.g.\ a claim that heart-failure
+incidence ``decreased by 10\%'' is labelled Supports, but the abstract says incidence ``did not
+change''), about 3\% of the pairs we checked.
+
+\textbf{Method.} We run the saved full-data model (seed 1) on the edited pairs and on the original
+test pairs; reloading it reproduces its original test predictions exactly (339/339). For each edit
+we record whether the edited pair is correct and whether a wrong prediction equals the
+\emph{original} label (``stuck'': the model answered as if the claim had not changed).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Edit & $n$ & Acc.\ on originals & Acc.\ on edits & Stuck \\
+\midrule
+Paraphrase (label stays) & 62 & 72.6 & 71.0 & -- \\
+Negation, Supports$\to$Refutes & 44 & 81.8 & 90.9 & 2.3 \\
+Negation, Refutes$\to$Supports & 18 & 66.7 & 27.8 & 50.0 \\
+Swap, direction & 37 & 73.0 & 78.4 & 17.1 \\
+Swap, entities & 15 & 73.3 & 53.3 & 46.2 \\
+\bottomrule
+\end{tabular}
+\caption{Edit pilot, full-data model, seed 1 (\%). Stuck is computed over edits whose gold label
+changed.}
+\end{table}
+
+\textbf{Results.} Paraphrases are handled well: only 11\% of predictions change when the meaning
+does not. The edits that change the meaning expose two shortcuts.
+
+\emph{A negation word acts as a Refutes cue.} Adding ``not'' to a true claim is handled almost
+perfectly (90.9\%), but negating a false claim, which makes it true, fails (27.8\%), and half of
+those errors keep the old Refutes label. In our training pairs, claims containing a negation word
+are Refutes 38\% of the time against 19\% for other claims (84 vs.\ 719 pairs), plausibly because
+SciFact annotators often wrote refuted claims by negating supported ones. When an edited claim
+contains a negation word but is true, the model predicts Refutes for 9 of 13. Its high accuracy on
+Supports$\to$Refutes negations therefore mostly reflects the cue, not reading.
+
+\emph{Word order is largely ignored.} Reversing a direction word (``increases'' $\to$
+``decreases'') is handled fairly well (78.4\%), but swapping the two compared entities, which keeps
+the same words in a different order, is not (53.3\%, with 46\% of errors keeping the old label).
+This is the pattern of our Milestone 2 example, where a training claim and a test claim differ
+only by swapping male and female prisoners, and it is a likely source of the different-label errors
+that remain after overlap removal.
+
+We also ran the overlap-removed and random-removal models (seed 1) on the edits. The overlap-removed
+model is stuck less often on Refutes$\to$Supports negations (22\% vs.\ 50\% for the full model and
+33\% for the control) and predicts Refutes for 4 of the 13 true negated claims, but with 18 and 13
+pairs and one seed we treat this as a lead, not a result. Edits on seen and unseen abstracts show
+no clear difference at this size.
+
+\section*{Limitations and plan for the final report}
+The edit results use one seed and small groups (15--62 pairs), and the edit labels have not yet
+been checked by a second annotator. For the final report we will (1) scale the edits to about 100
+per type, add a second annotator on a sample to measure agreement, and report more seeds with
+bootstrap confidence intervals; (2) test where the negation cue comes from, by comparing the
+zero-shot MNLI model with the fine-tuned one on the same edits; (3) try an intervention, such as
+adding counterfactual negations to training, and following our mentor's advice evaluate it on an
+edit type held out from training (e.g.\ entity swaps) so it cannot simply overfit; and (4) explain
+why Refutes does not follow the overlap pattern.
+
+\begin{thebibliography}{9}\small
+\bibitem{wadden2020} D.~Wadden, S.~Lin, K.~Lo, L.~L.~Wang, M.~van Zuylen, A.~Cohan, and H.~Hajishirzi.
+Fact or Fiction: Verifying Scientific Claims. \emph{EMNLP}, 2020.
+\end{thebibliography}
+\end{document}

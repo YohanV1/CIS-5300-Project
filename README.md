@@ -14,6 +14,7 @@ the evidence, or lean on shortcuts.
 | `Project Proposal/` | the proposal PDF |
 | `Milestone 1/` | M1 report, `data.md`, and the data archive with our splits |
 | `Milestone 2/` | evaluation script, baselines, results, and the M2 report. Start with `Milestone 2/README.md` |
+| `Milestone 3/` | overlap-removal experiment: train splits and a Colab notebook. See `Milestone 3/README.md` |
 
 ## Where things stand
 

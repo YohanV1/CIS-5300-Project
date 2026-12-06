@@ -25,6 +25,8 @@ import sys
 
 LABELS = {"supports": "Supports", "refutes": "Refutes", "nei": "NEI", "not enough info": "NEI"}
 SWAP_KINDS = {"entities", "direction"}
+# What UTF-8 text (e.g. α, β, γ, curly quotes) turns into when a spreadsheet reads it with the wrong encoding.
+MANGLED = ["Ã", "Â", "â€", "Î±", "Î²", "Î³", "Ï", "�"]
 
 
 def main():
@@ -59,6 +61,9 @@ def main():
             continue
         if label is None:
             problems.append(f"{eid}: edited_label must be Supports, Refutes or NEI, got {r['edited_label']!r}")
+        if any(bad in r["edited_claim"] for bad in MANGLED):
+            problems.append(f"{eid}: edited_claim looks garbled by the spreadsheet encoding ({r['edited_claim']!r}); "
+                            "save as 'CSV UTF-8'")
         if r["edited_claim"] == src["claim"]:
             problems.append(f"{eid}: edited_claim is the same as the original")
         if etype == "swap" and r["swap_kind"].lower() not in SWAP_KINDS:

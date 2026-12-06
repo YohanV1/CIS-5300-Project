@@ -86,6 +86,15 @@ Workflow:
    `edits/GUIDELINES.md`.
 2. Download it as CSV over `edits/edit_sheet.csv` and run
    `python code/build_edit_pairs.py`. It prints progress per annotator and lists any rows to fix.
-3. Predict on `data/pairs_edits.jsonl` with the full-data checkpoint saved on Drive
-   (`checkpoint_roberta-large-mnli_seed1_t4full`), and compare with that run's predictions on the
-   original test pairs (`output/strong_roberta-large-mnli_seed1_t4full_test.jsonl`).
+3. Commit and push `edits/edit_sheet.csv` and `data/pairs_edits.jsonl`.
+4. Open `edit_pilot_colab.ipynb` in Colab (T4 GPU) and run it. It predicts on the edited pairs and
+   on the original test pairs with the full-data checkpoint saved on Drive
+   (`checkpoint_roberta-large-mnli_seed1_t4full`), and optionally retrains seed 1 of `nooverlap`
+   and `randdrop` to predict with those too. Outputs go to `MyDrive/cis5300_edit_pilot`.
+5. Put the downloaded `edits_*.jsonl` files into `output/edit_pilot/` and run
+   `python code/analyze_edits.py --pred-dir output/edit_pilot > output/edit_pilot_results.txt`.
+
+`analyze_edits.py` reports, per edit type and for seen vs unseen abstracts: accuracy on the
+originals and on the edits, how often both are right, how often the prediction changed, and how
+often a wrong prediction on a label-flipping edit is just the original label ("stuck"). It also
+counts sheet rows whose `notes` start with `changed:`, which is how reviewers mark corrections.

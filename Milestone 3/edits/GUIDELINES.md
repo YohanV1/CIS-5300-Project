@@ -50,6 +50,22 @@ Use `entities` when the claim compares two things, and `direction` otherwise.
   the abstract shows the effect went the other way. If the abstract shows no effect at all, the
   reversed claim may still be Refutes, or NEI. Label what the abstract says.
 
+## Reviewing a filled-in row
+
+The sheet already has draft edits in it. Review your rows (by `annotator`) and check:
+
+1. **The label.** Read the edited claim against `evidence` (or the full `abstract`) and decide
+   the label yourself. This matters most: it is the ground truth we score against.
+2. **The edit.** It is the right type, minimal, and reads sensibly. A paraphrase must mean exactly
+   the same thing; if it is even slightly off, fix it or skip the row.
+3. **swap_kind** for swaps, and whether you agree with any skipped row.
+
+Start with rows whose `notes` say "check label", then Refutes->Supports flips, then the other
+swaps, then a quick read of the paraphrases.
+
+**If you change a label or a claim, start `notes` with `changed:`** (e.g. `changed: label Refutes
+-> NEI`). `analyze_edits.py` counts these to report how often reviewers corrected a draft.
+
 ## Labelling
 
 - Label the edited claim yourself from the evidence. Do not copy the expected flip.

@@ -87,7 +87,7 @@ def main():
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     prefix = {"swap": "swp", "negation": "neg", "paraphrase": "par"}
-    with open(args.out, "w", newline="") as f:
+    with open(args.out, "w", newline="", encoding="utf-8-sig") as f:  # BOM so Excel reads UTF-8
         w = csv.DictWriter(f, fieldnames=COLUMNS)
         w.writeheader()
         for etype in ("negation", "paraphrase", "swap"):

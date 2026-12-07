@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 checkpoints/
 *.zip
+
+# kept local only
+Milestone 3/presentation/

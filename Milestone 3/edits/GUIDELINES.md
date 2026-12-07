@@ -1,5 +1,9 @@
 # Edit pilot: how to fill in the sheet
 
+**Status (Milestone 3):** the sheet is complete. Edits and labels were reviewed against the abstract by all
+three authors. The steps below describe the process for new rows and
+for the independent second annotation planned for the final report.
+
 `edit_sheet.csv` has 189 test pairs: 66 negation, 64 paraphrase, 59 swap. Each row is assigned
 to one of us in the `annotator` column. We need about **50 usable edits per type**, so skip any
 claim that does not suit its edit type rather than forcing an edit.

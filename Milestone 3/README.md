@@ -66,10 +66,19 @@ should change (negation, swap) and stays put when it should not (paraphrase). Gr
 
 ```
 code/make_edit_sheet.py    picks the test pairs and writes edits/edit_sheet.csv (already run)
-edits/GUIDELINES.md        how to edit and label each type: read this first
-edits/edit_sheet.csv       the sheet to fill in, rows assigned to Amogh, Binoy, Yohan
-code/build_edit_pairs.py   checks the filled-in sheet and writes data/pairs_edits.jsonl
+edits/GUIDELINES.md        how to edit and label each type
+edits/edit_sheet.csv       the edits, labels, skip reasons and per-row notes
+code/build_edit_pairs.py   checks the sheet and writes data/pairs_edits.jsonl
+edit_pilot_colab.ipynb     predicts on the edits and the original test pairs (Colab T4)
+code/analyze_edits.py      results per edit type (see Workflow step 5)
+code/negation_cue.py       label mix of claims with/without a negation word, and predictions on negation edits
 ```
+
+**How the edits were made.** The edits and labels in `edit_sheet.csv` were reviewed against the
+abstract by all three authors. Rows whose label could
+not be decided are skipped with a `skip_reason`; rows whose `notes` start with `checked:` explain the
+decision on a borderline case. The `annotator` column records how the rows were split for review. For the final report we plan an
+independent second annotation to measure agreement.
 
 | Edit type | Rows | Seen / unseen abstract | Source labels |
 | --- | ---: | --- | --- |
@@ -92,7 +101,8 @@ Workflow:
    (`checkpoint_roberta-large-mnli_seed1_t4full`), and optionally retrains seed 1 of `nooverlap`
    and `randdrop` to predict with those too. Outputs go to `MyDrive/cis5300_edit_pilot`.
 5. Put the downloaded `edits_*.jsonl` files into `output/edit_pilot/` and run
-   `python code/analyze_edits.py --pred-dir output/edit_pilot > output/edit_pilot_results.txt`.
+   `python code/analyze_edits.py --pred-dir output/edit_pilot > output/edit_pilot_results.txt`
+   and `python code/negation_cue.py --pred-dir output/edit_pilot > output/negation_cue.txt`.
 
 ### Results
 

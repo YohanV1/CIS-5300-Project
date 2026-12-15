@@ -1,0 +1,125 @@
+System: strong_roberta-large-mnli_seed1_test.jsonl, strong_roberta-large-mnli_seed2_test.jsonl, strong_roberta-large-mnli_seed3_test.jsonl
+Test pairs: 339; input cut at 512 tokens: 62; some rationale sentence cut: 38; all rationale sentences cut: 10
+Errors per seed: [85, 74, 83] (mean 80.7); wrong in every seed: 48; wrong in at least one: 112
+
+Confusion matrix, mean over seeds (rows gold, columns predicted)
+             Supports   Refutes       NEI
+  Supports      100.3      24.0      13.7
+  Refutes        13.0      47.7      10.3
+  NEI            13.7       6.0     110.3
+
+Error categories
+  category                  all errors, mean/seed    wrong in every seed
+  evidence cut off              4.7 ( 5.8%)            4 ( 8.3%)
+  recalls train label          29.3 (36.4%)           20 (41.7%)
+  polarity flip                11.7 (14.5%)            6 (12.5%)
+  missed evidence              18.7 (23.1%)            7 (14.6%)
+  spurious evidence            16.3 (20.2%)            6 (12.5%)
+  mixed across seeds            0.0 ( 0.0%)            5 (10.4%)
+
+Error rate (%) of flagged vs other test pairs, mean over seeds
+  flag                                n   flagged   others   wrong in every seed
+  rationale fully cut off            10      46.7     23.1   4/48
+  rationale partly/fully cut off     38      25.4     23.6   7/48
+  claim has a number                133      21.8     25.1   14/48
+  claim has a negation word          35      28.6     23.2   6/48
+  gold label flagged doubtful         5      60.0     23.3   3/48
+  negation-word claims whose gold label is not Refutes: predicted Refutes in 3.3 of 23 (mean/seed)
+
+Examples (errors made by every seed, up to 3 per category)
+
+  == evidence cut off (4)
+    [261_10697096] gold=Supports  pred=NEI/Refutes/Refutes  overlap=unseen
+      claim: Chronic aerobic exercise alters endothelial function, improving vasodilating mechanisms mediated by NO.
+      evidence s12: CONCLUSIONS These results suggest that exercise training enhances bradykinin-induced vasodilation through increased endothelium-derived relaxing factor/nitric oxide production by the L-arginine/nitric oxide synthase path
+      (rationale fully cut off at 512 tokens)
+    [274_11614737] gold=Refutes  pred=Supports/Supports/Supports  overlap=same_label
+      claim: Combination nicotine replacement therapies with varenicline or bupropion lead to significantly higher long-term abstinence rates at 52 weeks than varenicline monotherapy.
+      nearest train claim (Refutes): Varenicline monotherapy is more effective after 26 weeks of treatment compared to combination nicotine replacement therapies with varenicline or bupropion.
+      evidence s10: At 52 weeks, 30.9% of the combination therapy group achieved prolonged and 36.6% achieved 7-day point-prevalence smoking abstinence compared with 24.5% and 29.2% in varenicline monotherapy (OR, 1.39; 95% CI, 0.93-2.07; P
+      evidence s13: Neither outcome was significantly different at 52 weeks.
+      (rationale fully cut off at 512 tokens)
+    [521_34873974] gold=Supports  pred=NEI/NEI/NEI  overlap=diff_label
+      claim: High-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic if the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI).
+      nearest train claim (NEI): HSCT-T dosage may not be diagnostic if the onset of symptoms occurs less than 3 hours before AMI.
+      evidence s14: However, this method should be part of a comprehensive triage strategy and may not be appropriate for patients who present less than three hours after symptom onset.
+      (rationale fully cut off at 512 tokens)
+
+  == recalls train label (20)
+    [5_13734012] gold=Supports  pred=Refutes/Refutes/Refutes  overlap=diff_label
+      claim: 1/2000 in UK have abnormal PrP positivity.
+      nearest train claim (Refutes): 1 in 5 million in UK have abnormal PrP positivity.
+      evidence s4: RESULTS Of the 32,441 appendix samples 16 were positive for abnormal PrP, indicating an overall prevalence of 493 per million population (95% confidence interval 282 to 801 per million).
+    [179_23557241] gold=Supports  pred=Refutes/Refutes/Refutes  overlap=diff_label
+      claim: Birth-weight is positively associated with breast cancer.
+      nearest train claim (Refutes): Birth-weight is negatively associated with breast cancer.
+      evidence s6: Increased risk of breast cancer was noted with increased birthweight (relative risk [RR] 1.15 [95% CI 1.09-1.21]), birth length (1.28 [1.11-1.48]), higher maternal age (1.13 [1.02-1.25]), and paternal age (1.12 [1.05-1.1
+    [179_17450673] gold=Supports  pred=Refutes/Refutes/Refutes  overlap=diff_label
+      claim: Birth-weight is positively associated with breast cancer.
+      nearest train claim (Refutes): Birth-weight is negatively associated with breast cancer.
+      evidence s5: RESULTS We found that heavier birth weights were associated with increased breast cancer risk, with studies involving five categories of birth weight identifying odds ratios (ORs) of 1.24 (95% confidence interval [CI] 1.
+      evidence s9: CONCLUSION Our findings provide some support for the hypothesis that in utero exposures reflective of higher endogenous hormone levels could affect risk for development of breast cancer in adulthood.
+
+  == polarity flip (6)
+    [100_4381486] gold=Supports  pred=Refutes/Refutes/Refutes  overlap=unseen
+      claim: All hematopoietic stem cells segregate their chromosomes randomly.
+      evidence s5: Sequential administration of 5-chloro-2-deoxyuridine and 5-iodo-2-deoxyuridine indicated that all HSCs segregate their chromosomes randomly.
+    [118_6372244] gold=Supports  pred=Refutes/Refutes/Refutes  overlap=unseen
+      claim: Antibiotic induced alterations in the gut microbiome reduce resistance against Clostridium difficile
+      evidence s0: Antibiotics can have significant and long-lasting effects on the gastrointestinal tract microbiota, reducing colonization resistance against pathogens including Clostridium difficile.
+      evidence s4: Our results indicate that antibiotic-mediated alteration of the gut microbiome converts the global metabolic profile to one that favours C. difficile germination and growth.
+    [219_21366394] gold=Refutes  pred=Supports/Supports/Supports  overlap=unseen
+      claim: CX3CR1 on the Th2 cells suppresses airway inflammation.
+      evidence s2: Here we found that untreated CX3CR1-deficient mice or wild-type (WT) mice treated with CX3CR1-blocking reagents show reduced lung disease upon allergen sensitization and challenge.
+      evidence s3: Transfer of WT CD4(+) T cells into CX3CR1-deficient mice restored the cardinal features of asthma, and CX3CR1-blocking reagents prevented airway inflammation in CX3CR1-deficient recipients injected with WT T(H)2 cells.
+
+  == missed evidence (7)
+    [3_14717500] gold=Supports  pred=NEI/NEI/NEI  overlap=unseen
+      claim: 1,000 genomes project enables mapping of genetic sequence variation consisting of rare variants with larger penetrance effects than common variants.
+      evidence s2: We propose as an alternative explanation that variants much less common than the associated one may create "synthetic associations" by occurring, stochastically, more often in association with one of the alleles at the c
+      evidence s5: We show that they are not only possible, but inevitable, and that under simple but reasonable genetic models, they are likely to account for or contribute to many of the recently identified signals reported in genome-wid
+    [48_13734012] gold=Refutes  pred=NEI/NEI/NEI  overlap=same_label
+      claim: A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.
+      nearest train claim (Refutes): 1 in 5 million in UK have abnormal PrP positivity.
+      evidence s4: RESULTS Of the 32,441 appendix samples 16 were positive for abnormal PrP, indicating an overall prevalence of 493 per million population (95% confidence interval 282 to 801 per million).
+    [275_14241418] gold=Supports  pred=NEI/NEI/NEI  overlap=unseen
+      claim: Combining phosphatidylinositide 3-kinase and MEK 1/2 inhibitors is effective at treating KRAS mutant tumors.
+      evidence s10: In summary, NVP-BEZ235 inhibits the PI3K/mTOR axis and results in antiproliferative and antitumoral activity in cancer cells with both wild-type and mutated p110-alpha.
+
+  == spurious evidence (6)
+    [232_10536636] gold=NEI  pred=Supports/Refutes/Refutes  overlap=unseen
+      claim: Cataract and trachoma are the primary cause of blindness in Southern Sudan.
+      title: Prevalence and Causes of Blindness and Low Vision in Southern Sudan 
+    [354_8774475] gold=NEI  pred=Refutes/Refutes/Refutes  overlap=unseen
+      claim: Downregulation and mislocalization of Scribble prevents cell transformation and mammary tumorigenesis.
+      title: Deregulation of Scribble Promotes Mammary Tumorigenesis and Reveals a Role for Cell Polarity in Carcinoma
+    [385_9767444] gold=NEI  pred=Supports/Supports/Supports  overlap=unseen
+      claim: Epigenetic modulating agents (EMAs) modulate antitumor immune response in a cancer model system.
+      title: Epigenetic therapy activates type I interferon signaling in murine ovarian cancer to reduce immunosuppression and tumor burden.
+
+  == mixed across seeds (5)
+    [148_1084345] gold=Supports  pred=Refutes/NEI/Refutes  overlap=diff_label
+      claim: Autophagy declines in aged organisms.
+      nearest train claim (NEI): Aged patients are less susceptible to ischaemia/reperfusion injury.
+      evidence s1: We have previously found that CMA activity declines in aged organisms and have proposed that this failure in cellular clearance could contribute to the accumulation of altered proteins, the abnormal cellular homeostasis 
+    [514_16256507] gold=NEI  pred=Supports/Refutes/Supports  overlap=diff_label
+      claim: High dietary calcium intakes are unnecessary for prevention of secondary hyperparathyroidism in subjects with 25(OH)D levels above 75 nmol/liter.
+      nearest train claim (Supports): Vitamin D is an important factor in the relationship between calcium and parathyroid hormone.
+      title: Relationship between serum parathyroid hormone levels, vitamin D sufficiency, and calcium intake.
+    [852_13843341] gold=Refutes  pred=NEI/NEI/Supports  overlap=unseen
+      claim: Non-invasive ventilation use should be decreased if there is inadequate response to conventional treatment.
+      evidence s9: Modelling of these data indicates that a typical UK hospital providing a non-invasive ventilation service will avoid six deaths and three to nine admissions to intensive care units per year, with an associated cost reduc
+      evidence s10: CONCLUSIONS Non-invasive ventilation is a highly cost effective treatment that both reduced total costs and improved mortality in hospital.
+
+  == wrong in every seed, gold label flagged doubtful in the edit-pilot review
+    [431_28937856] gold=Supports  pred=Refutes/Refutes/Refutes  overlap=diff_label
+      claim: FoxO3a activation in neuronal death is mediated by reactive oxygen species (ROS).
+      nearest train claim (Refutes): FoxO3a activation in neuronal death is inhibited by reactive oxygen species (ROS).
+      evidence s5: Thus, one way in which members of the Sir2 family of proteins may increase organismal longevity is by tipping FOXO-dependent responses away from apoptosis and toward stress resistance.
+    [593_19675911] gold=Supports  pred=Refutes/Refutes/Refutes  overlap=diff_label
+      claim: Incidence of heart failure decreased by 10% in women since 1979.
+      nearest train claim (Refutes): Incidence of heart failure increased by 10% in women since 1979.
+      evidence s5: RESULTS The incidence of heart failure was higher among men (378/100 000 persons; 95% confidence interval [CI], 361-395 for men; 289/100 000 persons; 95% CI, 277-300 for women) and did not change over time among men or w
+    [879_8426046] gold=Refutes  pred=Supports/Supports/Supports  overlap=unseen
+      claim: Occupancy of ribosomes by IncRNAs do not make functional peptides.
+      evidence s3: Here, we show that classical noncoding RNAs and 5' UTRs show the same ribosome occupancy as lincRNAs, demonstrating that ribosome occupancy alone is not sufficient to classify transcripts as coding or noncoding.

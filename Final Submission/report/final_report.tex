@@ -268,7 +268,8 @@ two rows below it. Overlap removal is a diagnostic, not an attempt to raise the 
 Table~\ref{tab:results} gives the results. Fine-tuning \texttt{roberta-large-mnli} reaches 74.4
 test macro F1, far above the majority baseline (18.5), the zero-shot MNLI model (36.8), which labels
 most Supports pairs as NEI, and \texttt{roberta-base} (53.6), which has no NLI pre-training and
-struggles with Refutes (21.6 F1). Refutes is the weakest label for every model.
+struggles with Refutes (21.6 F1). Refutes is the weakest label for both fine-tuned models; the
+zero-shot model is weakest on Supports.
 
 \textbf{Hyperparameters.} We chose the learning rate on dev with seed 1: the best dev macro F1 was
 70.4 with $10^{-5}$ (epoch 4) and 74.3 with $2{\times}10^{-5}$ (epoch 5), so we used
@@ -279,8 +280,9 @@ the 803 training pairs at random lowers test F1 from 73.7 to 69.4 (\S\ref{sec:ex
 published results. VeriSci's 72.7 and MultiVerS's 72.5 are abstract-level F1 scores that give no
 credit for NEI, and the Label+Rationale score also requires the right rationale sentences, whereas
 we score three-way label prediction on given claim--abstract pairs. Our test set is the official
-dev set, because the official test labels are hidden. Our model is therefore a reproduction of the
-full-abstract approach rather than of VeriSci's pipeline, evaluated in a simpler setting.
+dev set, because the official test labels are hidden. Our model is therefore not a reproduction of
+VeriSci's pipeline: it follows the full-abstract approach of MultiVerS with a smaller model, and
+is evaluated in a simpler setting.
 
 \subsection{Extensions}
 \subsubsection{Retraining without overlapping abstracts}
@@ -348,7 +350,7 @@ NEI against the abstract, not assumed to flip. The edits follow written guidelin
 change per claim with the rest kept word for word, and a label decided from the full abstract and
 its rationale sentences. Every edit and label was checked against the abstract by all three
 authors, with the 189 sampled rows split evenly among us for review. A row was skipped, with its
-reason recorded, whenever the edit or its label could not be decided with confidence, and the 30
+reason recorded, whenever the edit or its label could not be decided with confidence, and the 22
 borderline rows we kept carry a note explaining the decision. We kept 176 edits: 62 negations (44
 Supports$\to$Refutes, 18 Refutes$\to$Supports), 52 swaps (37 direction, 15 entity; 4 keep their
 label) and 62 paraphrases. Five of the 13 skipped rows were skipped because the \emph{original}

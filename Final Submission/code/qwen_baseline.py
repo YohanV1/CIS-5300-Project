@@ -40,6 +40,10 @@ import torch
 from torch.utils.data import DataLoader
 from transformers import AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer
 from transformers import get_linear_schedule_with_warmup
+import transformers
+
+# transformers 5 renamed from_pretrained's torch_dtype argument to dtype
+DTYPE_ARG = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 M2 = os.path.join(ROOT, "Milestone 2")
@@ -96,7 +100,8 @@ def amp_dtype(device):
     """bf16 on GPUs that support it (A100), fp16 on older ones (T4), none on CPU/MPS."""
     if device.type != "cuda":
         return None
-    return torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    # native bf16 needs compute capability 8.0+ (A100, L4); a T4 (7.5) only emulates it, so use fp16
+    return torch.bfloat16 if torch.cuda.get_device_capability(device)[0] >= 8 else torch.float16
 
 
 def set_seed(seed):
@@ -176,7 +181,7 @@ def run_prompt(args):
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     tokenizer.padding_side = "left"
     dtype = amp_dtype(device)
-    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype or torch.float32).to(device)
+    model = AutoModelForCausalLM.from_pretrained(args.model, **{DTYPE_ARG: dtype or torch.float32}).to(device)
     model.eval()
 
     train = read_jsonl(args.train)
@@ -255,7 +260,7 @@ def run_train(args):
         tokenizer.pad_token = tokenizer.eos_token
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model, num_labels=3, id2label=dict(enumerate(LABELS)),
-        label2id={lab: i for i, lab in enumerate(LABELS)}, torch_dtype=torch.float32)
+        label2id={lab: i for i, lab in enumerate(LABELS)}, **{DTYPE_ARG: torch.float32})
     model.config.pad_token_id = tokenizer.pad_token_id
     lora = LoraConfig(task_type="SEQ_CLS", r=args.lora_r, lora_alpha=2 * args.lora_r, lora_dropout=0.05,
                       target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])

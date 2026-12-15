@@ -9,6 +9,43 @@ presentation/Claim Verifiers Final Presentation.pptx   final slides with speaker
 code/error_analysis.py               error categories, examples, and system comparison
 output/error_analysis.txt            error analysis of the best system (roberta-large-mnli, M2, seeds 1-3)
 output/error_analysis_vs_nooverlap.txt   same, plus errors fixed/introduced by the overlap-removed model
+code/qwen_baseline.py                Qwen extension: prompting (zero/few-shot) and LoRA fine-tuning
+code/analyze_qwen.py                 Qwen results next to the baseline: scores, overlap groups, claim edits
+qwen_colab.ipynb                     runs all Qwen experiments on a Colab GPU (A100 or T4)
+output/qwen/                         Qwen predictions (dev, test, edits) and run logs
+```
+
+## Qwen extension
+
+Qwen2.5-1.5B-Instruct, used two ways, each predicting on dev, test and the 176 claim edits:
+
+- **Prompting**: zero-shot, and 3-shot and 6-shot with three different demo draws each. The
+  model never sees our training set except the demos, whose abstracts are in neither dev nor
+  test, so it cannot recall a test abstract's training label. We read the probability of the
+  first token of each answer ("Supports", "Refutes", "Not enough info"), so there is no free
+  text to parse.
+- **LoRA fine-tuning** (rank 16, all attention and MLP projections, plus a 3-way head on the last
+  token): the same protocol as the RoBERTa baseline (16 pairs per update, 5 epochs, best epoch on
+  dev). The learning rate (1e-4 or 2e-4) is chosen on dev with seed 1, then seeds 1-3 are run.
+
+Both read up to 1024 tokens, so unlike RoBERTa (512) almost no abstract is cut.
+
+Run `qwen_colab.ipynb` in Colab (A100, about an hour; it also works on a T4). Then put the files
+from `MyDrive/cis5300_qwen` into `output/qwen/` and, from the repository root:
+
+```bash
+python "Final Submission/code/analyze_qwen.py" > "Final Submission/output/qwen_results.txt"
+python "Final Submission/code/error_analysis.py" \
+    --compare "Final Submission/output/qwen/qwen-ft_seed"{1,2,3}"_test.jsonl" \
+    > "Final Submission/output/error_analysis_vs_qwen.txt"
+```
+
+One run by hand, for example:
+
+```bash
+pip install torch transformers peft
+python "Final Submission/code/qwen_baseline.py" prompt --shots 3 --seed 1
+python "Final Submission/code/qwen_baseline.py" train --lr 2e-4 --seed 1 --test
 ```
 
 ## Building the report

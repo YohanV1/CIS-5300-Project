@@ -29,14 +29,13 @@
 \maketitle
 
 \begin{abstract}
-Scientific claim verification asks whether a research abstract supports or refutes a claim. We
-study whether fine-tuned verifiers actually read the claim against the evidence. On SciFact, a
-fine-tuned \texttt{roberta-large-mnli} model reaches 74.4 macro F1, but 203 of our 339 test pairs
-use an abstract that also appears in training with a different claim, and the model is far more
-accurate when that training claim had the same label (93.7\%) than a different one (59.4\%).
-Retraining without these abstracts closes most of the gap, while removing the same number of random
-pairs does not. A set of 176 hand-checked claim edits shows two more shortcuts: negation words act
-as a Refutes cue, and swapping the two things a claim compares is largely ignored.
+We test whether fine-tuned scientific claim verifiers actually read the abstract they judge. On
+SciFact, a fine-tuned
+\texttt{roberta-large-mnli} model reaches 74.4 macro F1, but 203 of our 339 test pairs reuse an
+abstract seen in training with another claim, and accuracy is 93.7\% when that claim had the same
+label but 59.4\% when it did not. Retraining without these abstracts closes most of the gap;
+removing random pairs does not. On 176 hand-checked claim edits, negation words act as a Refutes
+cue, and swapping the two things a claim compares is largely ignored.
 \fillin{One sentence on the Qwen extension and its result.}
 \end{abstract}
 
@@ -149,7 +148,10 @@ of their words, with training claims.
 
 \section{Experimental Design}
 \subsection{Data}
-We use the official SciFact release \citep{wadden-etal-2020-fact}. Its test labels are hidden, so
+We use the official SciFact release \citep{wadden-etal-2020-fact}. Its claims were written by
+expert annotators from citation sentences in biomedical papers, and some were then negated to give
+contradicted claims. Annotators labelled each cited abstract, from a corpus of 5,183, as supporting
+or contradicting the claim and marked the rationale sentences. The official test labels are hidden, so
 we build our own splits from the labelled claims: 709 of the 809 official training claims for
 training, the other 100 (chosen with a fixed random seed) for development, and the 300 official
 dev claims as our test set. No claim appears in more than one split. Each example pairs a claim
@@ -254,6 +256,7 @@ Majority class (NEI) & 16.5 & 18.5 & 38.3 & 0.0 & 0.0 & 55.4 \\
 Same, retrained on a T4 GPU (all 803 pairs) & 77.0\,$\pm$\,1.1 & 73.7\,$\pm$\,0.2 & 75.7\,$\pm$\,0.2 & & & \\
 Same, random removal (552 pairs; control) & 75.1\,$\pm$\,1.0 & 69.4\,$\pm$\,2.7 & 71.6\,$\pm$\,2.6 & & & \\
 Same, overlap removed (552 pairs) & 74.6\,$\pm$\,1.8 & 69.0\,$\pm$\,2.7 & 71.2\,$\pm$\,1.5 & & & \\
+Ensemble of the three baseline seeds & 76.9 & 75.0 & 76.7 & 77.3 & 64.9 & 82.8 \\
 \fillin{Qwen \ldots} & \fillin{} & \fillin{} & \fillin{} & \fillin{} & \fillin{} & \fillin{} \\
 \bottomrule
 \end{tabular}
@@ -261,7 +264,8 @@ Same, overlap removed (552 pairs) & 74.6\,$\pm$\,1.8 & 69.0\,$\pm$\,2.7 & 71.2\,
 rows give the mean $\pm$ standard deviation over three seeds; per-label F1 is the mean. The
 published-baseline row was trained on an A100; the overlap experiment (\S\ref{sec:ext-overlap})
 retrains it on a T4 with gradient accumulation, so its first row is the comparison point for the
-two rows below it. Overlap removal is a diagnostic, not an attempt to raise the overall score.}
+two rows below it. Overlap removal is a diagnostic, not an attempt to raise the overall score. The ensemble
+averages the three baseline seeds' label probabilities.}
 \label{tab:results}
 \end{table*}
 
@@ -270,6 +274,13 @@ test macro F1, far above the majority baseline (18.5), the zero-shot MNLI model 
 most Supports pairs as NEI, and \texttt{roberta-base} (53.6), which has no NLI pre-training and
 struggles with Refutes (21.6 F1). Refutes is the weakest label for both fine-tuned models; the
 zero-shot model is weakest on Supports.
+
+\textbf{Seed ensemble.} As a cheap attempt to improve the baseline, we average the label
+probabilities of its three seeds and predict the most likely label. This gives 75.0 test macro F1
+(76.9 on dev), above the seed mean of 74.4 but inside the range of single seeds (73.4 to 76.4), so
+we do not count it as a real gain. It keeps the single models' gap across the overlap groups
+(71.3\% unseen, 93.1\% same label, 63.2\% different label, against 72.1, 93.7 and 59.4): averaging
+seeds does not remove the reliance on seen abstracts.
 
 \textbf{Hyperparameters.} We chose the learning rate on dev with seed 1: the best dev macro F1 was
 70.4 with $10^{-5}$ (epoch 4) and 74.3 with $2{\times}10^{-5}$ (epoch 5), so we used

@@ -13,6 +13,9 @@ code/qwen_baseline.py                Qwen extension: prompting (zero/few-shot) a
 code/analyze_qwen.py                 Qwen results next to the baseline: scores, overlap groups, claim edits
 qwen_colab.ipynb                     runs all Qwen experiments on a Colab GPU (A100 or T4)
 output/qwen/                         Qwen predictions (dev, test, edits) and run logs
+code/seed_ensemble.py                averages the label probabilities of several runs
+output/ensemble/                     3-seed roberta-large-mnli ensemble: predictions, scores
+make_package.py, package/            builds the submission zip (data/, code/, output/ with READMEs)
 ```
 
 ## Qwen extension
@@ -99,3 +102,27 @@ Each error gets the first category that applies, in the order above; the script'
 defines them. It also reports error rates for flagged pairs (rationale cut off, number or negation
 word in the claim, gold label flagged as doubtful in the Milestone 3 edit review) and prints
 examples of the errors all seeds make.
+
+## Seed ensemble
+
+From the repository root (Python 3 only):
+
+```bash
+python "Final Submission/code/seed_ensemble.py" \
+    --inputs "Milestone 2/output/strong_roberta-large-mnli_seed"{1,2,3}"_test.jsonl" \
+    --gold "Milestone 2/data/pairs_test.jsonl" \
+    --output "Final Submission/output/ensemble/ensemble_roberta-large-mnli_test.jsonl"
+```
+
+Test macro F1 75.0 (dev 76.9), against 74.4 ± 1.7 for the single seeds; see
+`output/ensemble/ensemble_scores.txt`.
+
+## Submission zip
+
+```bash
+python "Final Submission/make_package.py"
+```
+
+Writes `Final Submission/cis5300_claim_verifiers.zip` with top-level `data/`, `code/` and `output/`
+folders, each with a README (their sources are in `package/`). Rerun it after adding the Qwen
+results to `output/qwen/`. The zip itself is not committed.

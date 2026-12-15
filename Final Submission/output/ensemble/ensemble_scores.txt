@@ -1,0 +1,26 @@
+== dev
+strong_roberta-large-mnli_seed1_dev.jsonl               macro F1 74.4  acc 75.9
+strong_roberta-large-mnli_seed2_dev.jsonl               macro F1 75.6  acc 77.6
+strong_roberta-large-mnli_seed3_dev.jsonl               macro F1 77.5  acc 78.4
+ensemble (mean of probabilities)                        macro F1 76.9  acc 78.4  F1 Supports 81.1  F1 Refutes 68.0  F1 NEI 81.7
+wrote 116 predictions to ensemble_roberta-large-mnli_dev.jsonl
+
+== test
+strong_roberta-large-mnli_seed1_test.jsonl              macro F1 73.4  acc 74.9
+strong_roberta-large-mnli_seed2_test.jsonl              macro F1 76.4  acc 78.2
+strong_roberta-large-mnli_seed3_test.jsonl              macro F1 73.6  acc 75.5
+ensemble (mean of probabilities)                        macro F1 75.0  acc 76.7  F1 Supports 77.3  F1 Refutes 64.9  F1 NEI 82.8
+wrote 339 predictions to ensemble_roberta-large-mnli_test.jsonl
+
+== test, by overlap group
+Macro F1: 75.0
+Accuracy: 76.7  (260/339)
+--- train_abstract_overlap = diff_label ---
+Macro F1: 55.9
+Accuracy: 63.2  (55/87)
+--- train_abstract_overlap = same_label ---
+Macro F1: 86.4
+Accuracy: 93.1  (108/116)
+--- train_abstract_overlap = unseen ---
+Macro F1: 69.6
+Accuracy: 71.3  (97/136)

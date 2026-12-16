@@ -5,7 +5,8 @@ report/final_report.tex, .pdf        final report (ACL format)
 report/custom.bib                    bibliography
 report/acl.sty, acl_natbib.bst       ACL style files (github.com/acl-org/acl-style-files)
 presentation/Claim Verifiers Final Presentation.pptx   final slides with speaker notes;
-                                     the Qwen slide (11) and the last line of Takeaways are in red, to fill in
+                                     the Qwen slide (14) and the last Takeaways line are still in red
+presentation/qwen_slides.md          Qwen results written up for those slides
 code/error_analysis.py               error categories, examples, and system comparison
 output/error_analysis.txt            error analysis of the best system (roberta-large-mnli, M2, seeds 1-3)
 output/error_analysis_vs_nooverlap.txt   same, plus errors fixed/introduced by the overlap-removed model
@@ -58,7 +59,7 @@ cd "Final Submission/report"
 pdflatex final_report && bibtex final_report && pdflatex final_report && pdflatex final_report
 ```
 
-Text in red marks what still needs the Qwen extension's results.
+The Qwen results are filled in from `output/qwen_results.txt` (runs of 2026-12-16 on a Colab T4).
 
 ## Error analysis
 

@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:03<20:13,  3.60s/it]Loading weights:  47%|████▋     | 160/338 [00:03<00:03, 57.91it/s]Loading weights:  59%|█████▉    | 200/338 [00:05<00:02, 48.09it/s]Loading weights:  66%|██████▌   | 223/338 [00:05<00:02, 43.91it/s]Loading weights:  71%|███████   | 239/338 [00:06<00:02, 44.17it/s]Loading weights:  74%|███████▍  | 251/338 [00:06<00:02, 38.59it/s]Loading weights:  77%|███████▋  | 260/338 [00:07<00:02, 35.13it/s]Loading weights:  79%|███████▉  | 267/338 [00:07<00:02, 33.60it/s]Loading weights:  81%|████████  | 273/338 [00:07<00:02, 31.12it/s]Loading weights:  83%|████████▎ | 279/338 [00:07<00:01, 33.49it/s]Loading weights:  84%|████████▍ | 284/338 [00:08<00:01, 30.02it/s]Loading weights:  86%|████████▌ | 291/338 [00:08<00:01, 29.02it/s]Loading weights:  87%|████████▋ | 295/338 [00:08<00:01, 25.45it/s]Loading weights:  90%|████████▉ | 303/338 [00:08<00:01, 31.62it/s]Loading weights:  91%|█████████ | 307/338 [00:08<00:01, 25.76it/s]Loading weights:  93%|█████████▎| 315/338 [00:09<00:00, 27.81it/s]Loading weights:  94%|█████████▍| 319/338 [00:09<00:00, 23.93it/s]Loading weights:  97%|█████████▋| 327/338 [00:09<00:00, 30.40it/s]Loading weights:  98%|█████████▊| 331/338 [00:09<00:00, 26.21it/s]Loading weights: 100%|██████████| 338/338 [00:09<00:00, 34.35it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B-Instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+device cuda, autocast torch.float16, trainable parameters 18.5M
+abstracts cut to fit 1024 tokens: train 10/803, dev 1/116
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/content/CIS-5300-Project/Final Submission/code/qwen_baseline.py:307: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+epoch 1: loss 1.2795  dev macro F1 55.3  (451s)
+epoch 2: loss 0.6356  dev macro F1 71.3  (450s)
+epoch 3: loss 0.4080  dev macro F1 72.7  (448s)
+epoch 4: loss 0.2645  dev macro F1 76.6  (452s)
+epoch 5: loss 0.0962  dev macro F1 77.6  (455s)
+best dev macro F1 77.6 at epoch 5
+dev: macro F1 77.6 -> /content/drive/MyDrive/cis5300_qwen/qwen-ft_seed1_lr0.0001_dev.jsonl
+test: macro F1 81.0 -> /content/drive/MyDrive/cis5300_qwen/qwen-ft_seed1_lr0.0001_test.jsonl
+edits: macro F1 78.1 -> /content/drive/MyDrive/cis5300_qwen/qwen-ft_seed1_lr0.0001_edits.jsonl

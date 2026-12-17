@@ -1,0 +1,32 @@
+{
+  "args": {
+    "mode": "prompt",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "train": "/content/CIS-5300-Project/Milestone 2/data/pairs_train.jsonl",
+    "dev": "/content/CIS-5300-Project/Milestone 2/data/pairs_dev.jsonl",
+    "test_file": "/content/CIS-5300-Project/Milestone 2/data/pairs_test.jsonl",
+    "edits": "/content/CIS-5300-Project/Milestone 3/data/pairs_edits.jsonl",
+    "output_dir": "/content/drive/MyDrive/cis5300_qwen",
+    "seed": 3,
+    "tag": "",
+    "eval_batch_size": 8,
+    "device": "auto",
+    "limit": null,
+    "shots": 6,
+    "max_evidence_tokens": 1024
+  },
+  "demos": [
+    "625_20033112",
+    "1228_25641414",
+    "332_29023309",
+    "1391_6766459",
+    "434_9500590",
+    "688_4452659"
+  ],
+  "truncated": {
+    "dev": 0,
+    "test": 5,
+    "edits": 4
+  },
+  "dev_macro_f1": 0.6763351586880999
+}

@@ -387,14 +387,14 @@ test predictions exactly (339/339).
 \cmidrule(lr){3-5}\cmidrule(lr){6-7}
 Edit & $n$ & Orig. & Edited & Stuck & Edited & Stuck \\
 \midrule
-Paraphrase & 62 & 72.6 & 71.0 & -- & 74.2 & -- \\
-Negation, S$\to$R & 44 & 81.8 & 90.9 & 2.3 & 95.5 & 0.0 \\
+Paraphrase & 62 & 72.6 & 71.0 & -- & 76.3 & -- \\
+Negation, S$\to$R & 44 & 81.8 & 90.9 & 2.3 & 96.2 & 0.0 \\
 Negation, R$\to$S & 18 & 66.7 & 27.8 & 50.0 & 38.9 & 61.1 \\
-Swap, direction & 37 & 73.0 & 78.4 & 17.1 & 86.5 & 0.0 \\
-Swap, entities & 15 & 73.3 & 53.3 & 46.2 & 80.0 & 15.4 \\
+Swap, direction & 37 & 73.0 & 78.4 & 17.1 & 87.4 & 3.8 \\
+Swap, entities & 15 & 73.3 & 53.3 & 46.2 & 77.8 & 20.5 \\
 \bottomrule
 \end{tabular}
-\caption{Claim-edit results for the full-data RoBERTa model and LoRA-tuned Qwen, seed 1 (\%). \emph{Orig.} and \emph{Edited}
+\caption{Claim-edit results for the full-data RoBERTa model (seed 1) and LoRA-tuned Qwen (mean of 3 seeds), in \%. \emph{Orig.} and \emph{Edited}
 are accuracy on the original and the edited pairs. \emph{Stuck} is the share of edits whose gold
 label changed where the model still predicts the original label. S = Supports, R = Refutes.}
 \label{tab:edits}
@@ -474,9 +474,9 @@ stronger model thus still learns the abstracts it was trained on, but reads the 
 remembered label does not fit.
 
 The claim edits (Table~\ref{tab:edits}) split the two shortcuts. LoRA Qwen reads word order: on
-entity swaps it is right 80.0\% of the time and stuck 15\% (RoBERTa 53.3\% and 46\%), plausibly
+entity swaps it is right 77.8\% of the time and stuck 21\% (mean of 3 seeds; RoBERTa 53.3\% and 46\%), plausibly
 thanks to its larger pretraining. The negation cue stays: of the 13
-edited claims that contain a negation word but are true, LoRA Qwen calls 11 Refutes (RoBERTa 9), and
+edited claims that contain a negation word but are true, LoRA Qwen calls 11 Refutes in each seed (RoBERTa 9), and
 3-shot prompting calls 10. Since a few demos are enough, this cue does not need SciFact training;
 even zero-shot Qwen, which rarely says Refutes, says it for 4 of these 13 claims.
 
@@ -612,7 +612,7 @@ seen abstracts but, unlike RoBERTa, is not misled by them, and it keeps the nega
 reads claims, and that evaluation should control for shared abstracts and include minimal edits.
 
 \section*{Limitations}
-The claim-edit results use one seed and small groups (15--62 pairs per edit type), and the edit
+The RoBERTa claim-edit results use one seed, every edit type has a small group (15--62 pairs), and the edit
 labels were checked against the abstract by all three authors; we have not measured agreement
 with an independent annotator. The overlap groups are defined by abstract identity and claim similarity, which may miss
 other kinds of overlap. Our test set is the official SciFact dev set, scored with three-way macro

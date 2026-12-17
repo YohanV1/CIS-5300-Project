@@ -1,0 +1,29 @@
+17:08:44 start prompt --shots 0
+17:10:37 done qwen-zs_test.jsonl in 1.9 min
+17:10:37 start prompt --shots 3 --seed 1
+17:15:25 done qwen-fs3_seed1_test.jsonl in 4.8 min
+17:15:25 start prompt --shots 3 --seed 2
+17:19:42 done qwen-fs3_seed2_test.jsonl in 4.3 min
+17:19:42 start prompt --shots 3 --seed 3
+17:24:49 done qwen-fs3_seed3_test.jsonl in 5.1 min
+17:24:49 start train --seed 1 --lr 0.0001 --batch-size 4 --grad-accum 4 --grad-checkpointing --tag lr0.0001 --test
+18:51:25 skip qwen-zs_test.jsonl
+18:51:25 skip qwen-fs3_seed1_test.jsonl
+18:51:25 skip qwen-fs3_seed2_test.jsonl
+18:51:25 skip qwen-fs3_seed3_test.jsonl
+18:51:25 start train --seed 1 --lr 0.0001 --batch-size 4 --grad-accum 4 --grad-checkpointing --tag lr0.0001 --test
+19:31:55 done qwen-ft_seed1_lr0.0001_log.json in 40.5 min
+19:31:55 start train --seed 1 --lr 0.0002 --batch-size 4 --grad-accum 4 --grad-checkpointing --tag lr0.0002 --test
+20:11:56 done qwen-ft_seed1_lr0.0002_log.json in 40.0 min
+20:11:56 dev macro F1 by lr {0.0001: 0.7761764705882354, 0.0002: 0.7948006685870764} -> lr 0.0002
+20:11:56 start train --seed 2 --lr 0.0002 --batch-size 4 --grad-accum 4 --grad-checkpointing --test
+20:52:15 done qwen-ft_seed2_test.jsonl in 40.3 min
+20:52:15 start train --seed 3 --lr 0.0002 --batch-size 4 --grad-accum 4 --grad-checkpointing --test
+21:32:22 done qwen-ft_seed3_test.jsonl in 40.1 min
+21:32:22 start prompt --shots 6 --seed 1
+21:40:25 done qwen-fs6_seed1_test.jsonl in 8.1 min
+21:40:25 start prompt --shots 6 --seed 2
+21:47:58 done qwen-fs6_seed2_test.jsonl in 7.5 min
+21:47:58 start prompt --shots 6 --seed 3
+21:56:19 done qwen-fs6_seed3_test.jsonl in 8.4 min
+21:56:19 ALL DONE

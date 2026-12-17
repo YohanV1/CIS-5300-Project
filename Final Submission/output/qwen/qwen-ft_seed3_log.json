@@ -1,0 +1,61 @@
+{
+  "args": {
+    "mode": "train",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "train": "/content/CIS-5300-Project/Milestone 2/data/pairs_train.jsonl",
+    "dev": "/content/CIS-5300-Project/Milestone 2/data/pairs_dev.jsonl",
+    "test_file": "/content/CIS-5300-Project/Milestone 2/data/pairs_test.jsonl",
+    "edits": "/content/CIS-5300-Project/Milestone 3/data/pairs_edits.jsonl",
+    "output_dir": "/content/drive/MyDrive/cis5300_qwen",
+    "seed": 3,
+    "tag": "",
+    "eval_batch_size": 8,
+    "device": "auto",
+    "limit": null,
+    "max_len": 1024,
+    "test": true,
+    "lr": 0.0002,
+    "epochs": 5,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "lora_r": 16,
+    "grad_checkpointing": true,
+    "save_dir": null
+  },
+  "trainable_parameters": 18469376,
+  "truncated": {
+    "train": 10,
+    "dev": 1
+  },
+  "best_epoch": 2,
+  "best_dev_macro_f1": 0.7980689031200079,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4289038074550344,
+      "dev_macro_f1": 0.6813574165298304
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5402152451561458,
+      "dev_macro_f1": 0.7980689031200079
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3070697954934628,
+      "dev_macro_f1": 0.7617533951585664
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.17006871267337703,
+      "dev_macro_f1": 0.7667328758878055
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.08283801142063191,
+      "dev_macro_f1": 0.7640953817424406
+    }
+  ]
+}

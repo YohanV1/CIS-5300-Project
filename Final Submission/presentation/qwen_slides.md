@@ -37,8 +37,8 @@ Qwen same-label 94 -> 85, diff-label 71 -> 69 (no change).
 
 | | RoBERTa | Qwen LoRA |
 | --- | ---: | ---: |
-| Entity swaps right | 53% | 80% |
-| True negated claims called Refutes | 9 of 13 | 11 of 13 |
+| Entity swaps right | 53% | 78% |
+| True negated claims called Refutes | 9 of 13 | 11 of 13 (every seed) |
 
 **Say:**
 - Qwen reads word order: it handles swapped entities much better.

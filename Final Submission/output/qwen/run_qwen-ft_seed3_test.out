@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:03<18:35,  3.31s/it]Loading weights:  16%|█▌        | 53/338 [00:03<00:13, 21.02it/s]Loading weights:  21%|██        | 70/338 [00:03<00:10, 25.82it/s]Loading weights:  24%|██▍       | 82/338 [00:04<00:09, 26.58it/s]Loading weights:  27%|██▋       | 90/338 [00:04<00:09, 26.08it/s]Loading weights:  29%|██▉       | 99/338 [00:04<00:08, 29.01it/s]Loading weights:  31%|███       | 105/338 [00:04<00:07, 29.30it/s]Loading weights:  37%|███▋      | 124/338 [00:05<00:04, 46.04it/s]Loading weights:  40%|████      | 136/338 [00:05<00:04, 49.43it/s]Loading weights:  43%|████▎     | 147/338 [00:05<00:04, 47.18it/s]Loading weights:  46%|████▌     | 154/338 [00:05<00:04, 43.94it/s]Loading weights:  47%|████▋     | 160/338 [00:05<00:04, 39.50it/s]Loading weights:  49%|████▉     | 165/338 [00:06<00:04, 40.72it/s]Loading weights:  51%|█████     | 171/338 [00:06<00:04, 37.33it/s]Loading weights:  52%|█████▏    | 176/338 [00:06<00:04, 32.73it/s]Loading weights:  54%|█████▍    | 183/338 [00:06<00:04, 38.72it/s]Loading weights:  56%|█████▌    | 188/338 [00:06<00:04, 33.23it/s]Loading weights:  58%|█████▊    | 195/338 [00:07<00:04, 33.87it/s]Loading weights:  59%|█████▉    | 199/338 [00:07<00:04, 28.76it/s]Loading weights:  61%|██████    | 207/338 [00:07<00:03, 37.13it/s]Loading weights:  63%|██████▎   | 212/338 [00:07<00:03, 35.25it/s]Loading weights:  65%|██████▍   | 219/338 [00:07<00:03, 32.33it/s]Loading weights:  66%|██████▌   | 223/338 [00:08<00:04, 25.66it/s]Loading weights:  68%|██████▊   | 231/338 [00:08<00:03, 32.95it/s]Loading weights:  70%|██████▉   | 235/338 [00:08<00:03, 29.34it/s]Loading weights:  72%|███████▏  | 243/338 [00:08<00:03, 28.91it/s]Loading weights:  73%|███████▎  | 247/338 [00:08<00:03, 23.27it/s]Loading weights:  75%|███████▌  | 255/338 [00:09<00:02, 28.73it/s]Loading weights:  77%|███████▋  | 259/338 [00:09<00:03, 23.70it/s]Loading weights:  79%|███████▉  | 267/338 [00:09<00:02, 27.18it/s]Loading weights:  80%|███████▉  | 270/338 [00:09<00:03, 21.51it/s]Loading weights:  83%|████████▎ | 279/338 [00:10<00:02, 29.10it/s]Loading weights:  84%|████████▎ | 283/338 [00:10<00:02, 23.36it/s]Loading weights:  86%|████████▌ | 291/338 [00:10<00:01, 27.01it/s]Loading weights:  87%|████████▋ | 295/338 [00:10<00:01, 23.02it/s]Loading weights:  90%|████████▉ | 303/338 [00:10<00:01, 28.82it/s]Loading weights:  91%|█████████ | 307/338 [00:11<00:01, 24.08it/s]Loading weights:  93%|█████████▎| 315/338 [00:11<00:00, 29.67it/s]Loading weights:  94%|█████████▍| 319/338 [00:11<00:00, 26.88it/s]Loading weights:  97%|█████████▋| 327/338 [00:11<00:00, 34.37it/s]Loading weights:  98%|█████████▊| 331/338 [00:11<00:00, 29.96it/s]Loading weights: 100%|██████████| 338/338 [00:11<00:00, 28.27it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B-Instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+device cuda, autocast torch.float16, trainable parameters 18.5M
+abstracts cut to fit 1024 tokens: train 10/803, dev 1/116
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/content/CIS-5300-Project/Final Submission/code/qwen_baseline.py:307: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+epoch 1: loss 1.4289  dev macro F1 68.1  (462s)
+epoch 2: loss 0.5402  dev macro F1 79.8  (452s)
+epoch 3: loss 0.3071  dev macro F1 76.2  (449s)
+epoch 4: loss 0.1701  dev macro F1 76.7  (450s)
+epoch 5: loss 0.0828  dev macro F1 76.4  (454s)
+best dev macro F1 79.8 at epoch 2
+dev: macro F1 79.8 -> /content/drive/MyDrive/cis5300_qwen/qwen-ft_seed3_dev.jsonl
+test: macro F1 80.8 -> /content/drive/MyDrive/cis5300_qwen/qwen-ft_seed3_test.jsonl
+edits: macro F1 78.7 -> /content/drive/MyDrive/cis5300_qwen/qwen-ft_seed3_edits.jsonl

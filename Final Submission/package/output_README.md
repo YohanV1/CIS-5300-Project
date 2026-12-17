@@ -51,7 +51,9 @@ overlap_removal/ roberta-large-mnli trained on each training set, seeds 1-3, dev
                    t4full (all 803 train pairs), nooverlap, randdrop (data/overlap_removal/)
 claim_edits/     predictions of the seed-1 models on the 176 edits (_edited) and on the test
                  pairs they came from (_original)
-qwen/            Qwen2.5-1.5B-Instruct predictions (dev, test, edits) and run logs
+qwen/            Qwen2.5-1.5B-Instruct predictions (dev, test, edits) and run logs: zero-shot (zs),
+                 3 and 6 demos (fs3, fs6), LoRA fine-tuned (ft); nooverlap/ has the LoRA runs
+                 trained without the overlapping abstracts and the random-removal control
 scores/          score.py --json output for each file in predictions/
 analysis/        the text the analysis scripts print (see code/README.md for the commands):
                    results_tables.md              main results and scores by overlap group
@@ -62,6 +64,8 @@ analysis/        the text the analysis scripts print (see code/README.md for the
                    error_analysis.txt             error categories of the strong baseline
                    error_analysis_vs_nooverlap.txt  errors the no-overlap model fixes or adds
                    ensemble_scores.txt            each seed and the ensemble, dev and test
+                   qwen_results.txt               Qwen next to the baseline: scores, groups, edits
+                   error_analysis_vs_qwen.txt     errors Qwen LoRA fixes or adds
 train_logs/      per-epoch training logs (loss, dev scores, settings) of every fine-tuned run
 ```
 
@@ -82,3 +86,14 @@ Overlap removal (roberta-large-mnli, retrained on a Colab T4 so all three settin
 | full (803 pairs) | 73.7 ± 0.2 | 72.8 ± 1.5 | 91.1 ± 4.4 | 59.8 ± 5.0 |
 | random removal (552) | 69.4 ± 2.7 | 66.7 ± 3.7 | 94.0 ± 0.9 | 49.4 ± 4.6 |
 | overlap removed (552) | 69.0 ± 2.7 | 68.6 ± 1.5 | 77.9 ± 1.8 | 66.3 ± 6.7 |
+
+Qwen2.5-1.5B-Instruct (3 seeds or demo draws, one run for zero-shot):
+
+| System | Test macro F1 | unseen acc | same_label acc | diff_label acc |
+| --- | ---: | ---: | ---: | ---: |
+| zero-shot | 57.6 | 64.7 | 78.4 | 60.9 |
+| 3-shot | 68.2 ± 1.4 | 64.0 ± 1.9 | 74.4 ± 2.0 | 75.5 ± 0.7 |
+| 6-shot | 69.7 ± 2.2 | 67.2 ± 3.5 | 73.3 ± 2.3 | 76.6 ± 1.8 |
+| LoRA, full (803) | 82.8 ± 2.0 | 81.9 ± 0.8 | 93.7 ± 3.6 | 75.5 ± 2.4 |
+| LoRA, random removal (552) | 80.0 ± 0.5 | 79.9 ± 2.2 | 94.0 ± 0.9 | 70.9 ± 4.8 |
+| LoRA, overlap removed (552) | 75.9 ± 1.4 | 79.2 ± 1.5 | 84.5 ± 4.3 | 69.0 ± 2.3 |

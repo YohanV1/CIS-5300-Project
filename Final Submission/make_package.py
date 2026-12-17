@@ -79,7 +79,11 @@ def build(pkg):
     copy(os.path.join(FS, "output", "ensemble", "*.jsonl"), os.path.join(o, "predictions"))
     copy(os.path.join(M3, "output", "strong_*.jsonl"), os.path.join(o, "overlap_removal"))
     copy(os.path.join(M3, "output", "edit_pilot", "*.jsonl"), os.path.join(o, "claim_edits"))
-    n_qwen = copy(os.path.join(FS, "output", "qwen", "*"), os.path.join(o, "qwen"), required=False)
+    q = os.path.join(FS, "output", "qwen")
+    n_qwen = 0
+    if os.path.isdir(q):  # includes the nooverlap/ subfolder
+        shutil.copytree(q, os.path.join(o, "qwen"))
+        n_qwen = sum(len(files) for _, _, files in os.walk(q))
     copy(os.path.join(M2, "output", "scores", "*.json"), os.path.join(o, "scores"))
     copy(os.path.join(FS, "output", "ensemble", "*.json"), os.path.join(o, "scores"))
     a = os.path.join(o, "analysis")

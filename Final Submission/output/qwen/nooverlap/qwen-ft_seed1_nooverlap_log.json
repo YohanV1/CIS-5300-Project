@@ -1,0 +1,61 @@
+{
+  "args": {
+    "mode": "train",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "train": "/content/CIS-5300-Project/Milestone 3/data/pairs_train_nooverlap.jsonl",
+    "dev": "/content/CIS-5300-Project/Milestone 2/data/pairs_dev.jsonl",
+    "test_file": "/content/CIS-5300-Project/Milestone 2/data/pairs_test.jsonl",
+    "edits": "/content/CIS-5300-Project/Milestone 3/data/pairs_edits.jsonl",
+    "output_dir": "/content/qwen_nooverlap",
+    "seed": 1,
+    "tag": "nooverlap",
+    "eval_batch_size": 8,
+    "device": "auto",
+    "limit": null,
+    "max_len": 1024,
+    "test": true,
+    "lr": 0.0002,
+    "epochs": 5,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "lora_r": 16,
+    "grad_checkpointing": true,
+    "save_dir": null
+  },
+  "trainable_parameters": 18469376,
+  "truncated": {
+    "train": 3,
+    "dev": 1
+  },
+  "best_epoch": 3,
+  "best_dev_macro_f1": 0.7479351832026641,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4488749434982522,
+      "dev_macro_f1": 0.20285813872429417
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2880848473396853,
+      "dev_macro_f1": 0.5798600443761734
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5275937407345012,
+      "dev_macro_f1": 0.7479351832026641
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.26177962491477746,
+      "dev_macro_f1": 0.7375168690958165
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.11322017791478531,
+      "dev_macro_f1": 0.7430013782861611
+    }
+  ]
+}

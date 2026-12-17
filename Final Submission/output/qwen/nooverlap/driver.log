@@ -1,0 +1,13 @@
+03:02:08 start train --seed 1 --lr 2e-4 --batch-size 4 --grad-accum 4 --grad-checkpointing --train /content/CIS-5300-Project/Milestone 3/data/pairs_train_nooverlap.jsonl --tag nooverlap --test --output-dir /content/qwen_nooverlap
+03:30:00 done qwen-ft_seed1_nooverlap_test.jsonl in 27.9 min
+03:30:00 start train --seed 1 --lr 2e-4 --batch-size 4 --grad-accum 4 --grad-checkpointing --train /content/CIS-5300-Project/Milestone 3/data/pairs_train_randdrop_s1.jsonl --tag randdrop --test --output-dir /content/qwen_nooverlap
+03:57:56 done qwen-ft_seed1_randdrop_test.jsonl in 27.9 min
+03:57:56 start train --seed 2 --lr 2e-4 --batch-size 4 --grad-accum 4 --grad-checkpointing --train /content/CIS-5300-Project/Milestone 3/data/pairs_train_nooverlap.jsonl --tag nooverlap --test --output-dir /content/qwen_nooverlap
+04:25:49 done qwen-ft_seed2_nooverlap_test.jsonl in 27.9 min
+04:25:49 start train --seed 2 --lr 2e-4 --batch-size 4 --grad-accum 4 --grad-checkpointing --train /content/CIS-5300-Project/Milestone 3/data/pairs_train_randdrop_s2.jsonl --tag randdrop --test --output-dir /content/qwen_nooverlap
+04:53:10 done qwen-ft_seed2_randdrop_test.jsonl in 27.3 min
+04:53:10 start train --seed 3 --lr 2e-4 --batch-size 4 --grad-accum 4 --grad-checkpointing --train /content/CIS-5300-Project/Milestone 3/data/pairs_train_nooverlap.jsonl --tag nooverlap --test --output-dir /content/qwen_nooverlap
+05:20:54 done qwen-ft_seed3_nooverlap_test.jsonl in 27.7 min
+05:20:54 start train --seed 3 --lr 2e-4 --batch-size 4 --grad-accum 4 --grad-checkpointing --train /content/CIS-5300-Project/Milestone 3/data/pairs_train_randdrop_s3.jsonl --tag randdrop --test --output-dir /content/qwen_nooverlap
+05:48:16 done qwen-ft_seed3_randdrop_test.jsonl in 27.4 min
+05:48:16 ALL DONE

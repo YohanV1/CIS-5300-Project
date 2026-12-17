@@ -7,7 +7,11 @@ and prints:
   3. how often each system predicts each label on test
   4. accuracy by overlap group, per gold label, and how often wrong different-label
      predictions repeat the nearest training claim's label (the Milestone 2 analysis)
-  5. the claim-edit results (Milestone 3 analysis) and the negation-word check
+  5. the claim-edit results (Milestone 3 analysis) and the negation-word check; every seed of
+     the LoRA systems, the first run of the others
+
+The LoRA runs trained without overlapping abstracts, and their random-removal control, are read
+from --qwen-dir/nooverlap when present (tags nooverlap and randdrop).
 
 Systems with several runs (seeds, or demo draws for few-shot) are reported as mean ± sd.
 A system is skipped if its files are missing, so this can run while results come in.
@@ -55,6 +59,10 @@ def systems(qdir):
         "Qwen2.5-1.5B, 3-shot": [os.path.join(qdir, f"qwen-fs3_seed{k}") for k in (1, 2, 3)],
         "Qwen2.5-1.5B, 6-shot": [os.path.join(qdir, f"qwen-fs6_seed{k}") for k in (1, 2, 3)],
         "Qwen2.5-1.5B, LoRA fine-tuned": [os.path.join(qdir, f"qwen-ft_seed{k}") for k in (1, 2, 3)],
+        "Qwen LoRA, random removal (552)": [os.path.join(qdir, "nooverlap", f"qwen-ft_seed{k}_randdrop")
+                                            for k in (1, 2, 3)],
+        "Qwen LoRA, overlap removed (552)": [os.path.join(qdir, "nooverlap", f"qwen-ft_seed{k}_nooverlap")
+                                             for k in (1, 2, 3)],
     }
     out = {}
     for name, runs in cands.items():
@@ -130,16 +138,16 @@ def main():
     sys.argv = argv
     sys.stdout.flush()
 
-    print("\n5. Claim edits (one run per system: seed 1, demo draw 1, or the zero-shot run)")
+    print("\n5. Claim edits (every seed of the LoRA systems; demo draw 1 or the single run otherwise)")
     tmp = tempfile.mkdtemp()
     try:
         for name, runs in systs.items():
-            run = runs[0]
-            if not os.path.exists(run + "_edits.jsonl"):
-                continue
-            short = os.path.basename(run)
-            shutil.copy(run + "_test.jsonl", os.path.join(tmp, f"edits_{short}_original.jsonl"))
-            shutil.copy(run + "_edits.jsonl", os.path.join(tmp, f"edits_{short}_edited.jsonl"))
+            for run in (runs if "LoRA" in name else runs[:1]):
+                if not os.path.exists(run + "_edits.jsonl"):
+                    continue
+                short = os.path.basename(run)
+                shutil.copy(run + "_test.jsonl", os.path.join(tmp, f"edits_{short}_original.jsonl"))
+                shutil.copy(run + "_edits.jsonl", os.path.join(tmp, f"edits_{short}_edited.jsonl"))
         # the baseline's edit predictions come from the Milestone 3 edit pilot (full-data model, seed 1)
         for which in ("original", "edited"):
             src = os.path.join(M3, "output", "edit_pilot", f"edits_t4full_seed1_{which}.jsonl")

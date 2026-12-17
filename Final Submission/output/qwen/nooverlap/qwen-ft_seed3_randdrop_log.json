@@ -1,0 +1,61 @@
+{
+  "args": {
+    "mode": "train",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "train": "/content/CIS-5300-Project/Milestone 3/data/pairs_train_randdrop_s3.jsonl",
+    "dev": "/content/CIS-5300-Project/Milestone 2/data/pairs_dev.jsonl",
+    "test_file": "/content/CIS-5300-Project/Milestone 2/data/pairs_test.jsonl",
+    "edits": "/content/CIS-5300-Project/Milestone 3/data/pairs_edits.jsonl",
+    "output_dir": "/content/qwen_nooverlap",
+    "seed": 3,
+    "tag": "randdrop",
+    "eval_batch_size": 8,
+    "device": "auto",
+    "limit": null,
+    "max_len": 1024,
+    "test": true,
+    "lr": 0.0002,
+    "epochs": 5,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "lora_r": 16,
+    "grad_checkpointing": true,
+    "save_dir": null
+  },
+  "trainable_parameters": 18469376,
+  "truncated": {
+    "train": 9,
+    "dev": 1
+  },
+  "best_epoch": 5,
+  "best_dev_macro_f1": 0.7834648314284545,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7991425334543423,
+      "dev_macro_f1": 0.5069685069685069
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6736041398152061,
+      "dev_macro_f1": 0.7502492952991151
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.3721633242524188,
+      "dev_macro_f1": 0.7816153591525984
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.21003696408824643,
+      "dev_macro_f1": 0.7676562949617786
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0735908327759176,
+      "dev_macro_f1": 0.7834648314284545
+    }
+  ]
+}

@@ -14,6 +14,8 @@ code/qwen_baseline.py                Qwen extension: prompting (zero/few-shot) a
 code/analyze_qwen.py                 Qwen results next to the baseline: scores, overlap groups, claim edits
 qwen_colab.ipynb                     runs all Qwen experiments on a Colab GPU (A100 or T4)
 output/qwen/                         Qwen predictions (dev, test, edits) and run logs
+output/qwen/nooverlap/               LoRA Qwen retrained on the 552-pair overlap-removed and random-removal
+                                     sets (3 seeds each), with qwen_nooverlap_results.txt
 code/seed_ensemble.py                averages the label probabilities of several runs
 output/ensemble/                     3-seed roberta-large-mnli ensemble: predictions, scores
 make_package.py, package/            builds the submission zip (data/, code/, output/ with READMEs)
@@ -43,6 +45,18 @@ python "Final Submission/code/error_analysis.py" \
     --compare "Final Submission/output/qwen/qwen-ft_seed"{1,2,3}"_test.jsonl" \
     > "Final Submission/output/error_analysis_vs_qwen.txt"
 ```
+
+The overlap-removal runs for Qwen (about 30 min each on a T4) use the Milestone 3 training sets; for
+seed K, from the repository root:
+
+```bash
+python "Final Submission/code/qwen_baseline.py" train --seed K --test --batch-size 4 --grad-accum 4 \
+    --grad-checkpointing --train "Milestone 3/data/pairs_train_nooverlap.jsonl" --tag nooverlap \
+    --output-dir "Final Submission/output/qwen/nooverlap"
+```
+
+and the same with `--train "Milestone 3/data/pairs_train_randdrop_sK.jsonl" --tag randdrop`.
+`analyze_qwen.py` picks them up from `output/qwen/nooverlap/`.
 
 One run by hand, for example:
 

@@ -1,0 +1,26 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:03<21:45,  3.87s/it]Loading weights:  19%|█▊        | 63/338 [00:04<00:12, 21.31it/s]Loading weights:  23%|██▎       | 79/338 [00:04<00:11, 23.23it/s]Loading weights:  27%|██▋       | 90/338 [00:04<00:09, 26.81it/s]Loading weights:  33%|███▎      | 112/338 [00:04<00:05, 39.48it/s]Loading weights:  37%|███▋      | 125/338 [00:05<00:04, 46.75it/s]Loading weights:  44%|████▍     | 148/338 [00:05<00:02, 65.18it/s]Loading weights:  48%|████▊     | 163/338 [00:05<00:03, 56.78it/s]Loading weights:  52%|█████▏    | 175/338 [00:05<00:03, 51.53it/s]Loading weights:  54%|█████▍    | 184/338 [00:06<00:03, 48.70it/s]Loading weights:  57%|█████▋    | 192/338 [00:06<00:03, 47.27it/s]Loading weights:  59%|█████▉    | 199/338 [00:06<00:03, 38.00it/s]Loading weights:  61%|██████    | 207/338 [00:06<00:03, 38.73it/s]Loading weights:  63%|██████▎   | 212/338 [00:06<00:03, 35.46it/s]Loading weights:  65%|██████▌   | 220/338 [00:07<00:02, 41.02it/s]Loading weights:  67%|██████▋   | 225/338 [00:07<00:02, 40.56it/s]Loading weights:  68%|██████▊   | 231/338 [00:07<00:02, 39.32it/s]Loading weights:  70%|██████▉   | 236/338 [00:07<00:02, 37.44it/s]Loading weights:  72%|███████▏  | 243/338 [00:07<00:02, 42.15it/s]Loading weights:  73%|███████▎  | 248/338 [00:07<00:02, 36.66it/s]Loading weights:  75%|███████▌  | 255/338 [00:07<00:02, 38.50it/s]Loading weights:  77%|███████▋  | 260/338 [00:08<00:02, 33.16it/s]Loading weights:  79%|███████▉  | 267/338 [00:08<00:01, 39.85it/s]Loading weights:  80%|████████  | 272/338 [00:08<00:01, 34.24it/s]Loading weights:  83%|████████▎ | 279/338 [00:08<00:01, 34.88it/s]Loading weights:  84%|████████▎ | 283/338 [00:08<00:01, 29.12it/s]Loading weights:  86%|████████▌ | 291/338 [00:09<00:01, 37.72it/s]Loading weights:  88%|████████▊ | 296/338 [00:09<00:01, 32.29it/s]Loading weights:  90%|████████▉ | 303/338 [00:09<00:01, 33.41it/s]Loading weights:  91%|█████████ | 307/338 [00:09<00:01, 28.38it/s]Loading weights:  93%|█████████▎| 315/338 [00:09<00:00, 36.82it/s]Loading weights:  95%|█████████▍| 320/338 [00:10<00:00, 31.95it/s]Loading weights:  97%|█████████▋| 327/338 [00:10<00:00, 32.68it/s]Loading weights:  98%|█████████▊| 331/338 [00:10<00:00, 30.74it/s]Loading weights: 100%|██████████| 338/338 [00:10<00:00, 32.61it/s]
+[transformers] [1mQwen2ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen2.5-1.5B-Instruct
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/usr/local/lib/python3.13/dist-packages/peft/import_utils.py:195: UserWarning: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported. torchao support in PEFT is disabled; if you want to use a torchao-quantized model with PEFT, please upgrade torchao.
+  warnings.warn(
+/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+device cuda, autocast torch.float16, trainable parameters 18.5M
+abstracts cut to fit 1024 tokens: train 3/552, dev 1/116
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/content/CIS-5300-Project/Final Submission/code/qwen_baseline.py:307: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+epoch 1: loss 1.7719  dev macro F1 31.9  (309s)
+epoch 2: loss 0.8520  dev macro F1 78.4  (306s)
+epoch 3: loss 0.4629  dev macro F1 76.9  (307s)
+epoch 4: loss 0.3065  dev macro F1 79.1  (303s)
+epoch 5: loss 0.1097  dev macro F1 77.3  (305s)
+best dev macro F1 79.1 at epoch 4
+dev: macro F1 79.1 -> /content/qwen_nooverlap/qwen-ft_seed3_nooverlap_dev.jsonl
+test: macro F1 77.4 -> /content/qwen_nooverlap/qwen-ft_seed3_nooverlap_test.jsonl
+edits: macro F1 70.2 -> /content/qwen_nooverlap/qwen-ft_seed3_nooverlap_edits.jsonl

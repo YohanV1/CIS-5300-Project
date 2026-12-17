@@ -36,8 +36,8 @@ abstract seen in training with another claim, and accuracy is 93.7\% when that c
 label but 59.4\% when it did not. Retraining without these abstracts closes most of the gap;
 removing random pairs does not. On 176 hand-checked claim edits, negation words act as a Refutes
 cue, and swapping the two things a claim compares is largely ignored.
-A LoRA-tuned Qwen2.5-1.5B reaches 82.8 macro F1 and handles the swaps but still recalls training
-labels; prompted, it does not, at about 69.
+A LoRA-tuned Qwen2.5-1.5B reaches 82.8 macro F1 and handles the swaps; it still profits from seen
+abstracts but, unlike RoBERTa, is not misled by them.
 \end{abstract}
 
 \section{Introduction}
@@ -97,8 +97,8 @@ cues such as what it saw with the same abstract in training.
 of SciFact. (2) A controlled retraining experiment showing that much of its accuracy on seen
 abstracts, and many of its errors, come from recalling the training label of the abstract. (3) A
 set of 176 hand-checked claim edits that exposes a negation cue and insensitivity to word order.
-(4) A test with a general LLM, Qwen2.5-1.5B: prompted, it shows no label recall, and fine-tuned
-with LoRA it reaches 82.8 macro F1 but recalls training labels again. (5) An error analysis that assigns every error of the baseline to
+(4) A test with a general LLM, Qwen2.5-1.5B: prompted, it shows no label recall; fine-tuned with
+LoRA, it reaches 82.8 macro F1 and still profits from seen abstracts, but recall does not cause its errors. (5) An error analysis that assigns every error of the baseline to
 a category.
 
 \section{Literature Review}
@@ -322,7 +322,7 @@ not change, and we keep the overlap groups defined on the full training set, so 
 overlap-removed model the same-label and different-label abstracts are unseen.
 
 \begin{table}[t]\centering\small
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{lccc}
 \toprule
 Model, training set & Unseen & Same label & Diff.\ label \\
@@ -332,7 +332,9 @@ Random removal (552) & 66.7\,$\pm$\,3.7 & 94.0\,$\pm$\,0.9 & 49.4\,$\pm$\,4.6 \\
 Overlap removed (552) & 68.6\,$\pm$\,1.5 & 77.9\,$\pm$\,1.8 & 66.3\,$\pm$\,6.7 \\
 \midrule
 Qwen, 3-shot prompt & 64.0\,$\pm$\,1.9 & 74.4\,$\pm$\,2.0 & 75.5\,$\pm$\,0.7 \\
-Qwen, LoRA (803) & 81.9\,$\pm$\,0.8 & 93.7\,$\pm$\,3.6 & 75.5\,$\pm$\,2.4 \\
+Qwen LoRA, full (803) & 81.9\,$\pm$\,0.8 & 93.7\,$\pm$\,3.6 & 75.5\,$\pm$\,2.4 \\
+Qwen LoRA, random & 79.9\,$\pm$\,2.2 & 94.0\,$\pm$\,0.9 & 70.9\,$\pm$\,4.8 \\
+Qwen LoRA, no overlap & 79.2\,$\pm$\,1.5 & 84.5\,$\pm$\,4.3 & 69.0\,$\pm$\,2.3 \\
 \bottomrule
 \end{tabular}
 \caption{Test accuracy (\%) by overlap group, mean $\pm$ SD over three seeds. The first three rows are
@@ -349,8 +351,7 @@ same-label accuracy from 94.0\% to 77.9\% and raises different-label accuracy fr
 66.3\%, close to the unseen level (68.6\%): the gap between the two groups shrinks from 45 to 12
 points, while the random control keeps it. On wrong different-label predictions, the share equal to
 the nearest training claim's label falls from 89\% (117/132, random removal) to 58\% (51/88,
-overlap removed), against 47\% and 46\% expected by chance. The effect is clearest for Supports
-(46\% vs.\ 73\% accuracy on different-label pairs). Refutes is an exception: its accuracy stays
+overlap removed), against 47\% and 46\% expected by chance. Refutes is an exception: its accuracy stays
 between 48\% and 70\% in every group and setting, with no consistent effect of overlap. We
 conclude that much of the model's advantage on seen abstracts, and much of its failure on
 different-label pairs, comes from recalling the label it saw with the abstract rather than reading
@@ -437,8 +438,7 @@ mostly reflects the cue. Second, \emph{word order is largely ignored}. Reversing
 is handled fairly well (78.4\%), but swapping the two compared entities, which keeps the same words
 in a new order, is not (53.3\%, with 46\% of errors keeping the old label). The overlap-removed
 model is stuck less often on Refutes$\to$Supports negations (22\% vs.\ 50\% for the full model and
-33\% for the random control), but with 18 pairs and one seed we treat this as a lead. Edits on seen
-and unseen abstracts show no clear difference at this size.
+33\% for the random control), but with 18 pairs and one seed we treat this as a lead.
 
 \subsubsection{A general LLM: Qwen2.5-1.5B}
 \label{sec:ext-qwen}
@@ -451,8 +451,8 @@ prompts add 3 or 6 demos, evenly split across labels, from training pairs whose 
 neither dev nor test. A prompted model never trains on our data, so it cannot recall an abstract's
 training label. \emph{LoRA fine-tuning} \citep{hu-etal-2022-lora} (rank 16 on all attention and MLP
 projections, 18.5M trainable parameters, with a classification head on the last token) follows the
-baseline's protocol. On dev, 3 demos beat none (70.0 vs.\ 66.2) and 6 add nothing (68.5); for LoRA,
-a learning rate of $2{\times}10^{-4}$ beat $10^{-4}$ (79.5 vs.\ 77.6, seed 1).
+baseline's protocol. On dev, 3 demos beat 0 and 6 (70.0, 66.2, 68.5), and
+a learning rate of $2{\times}10^{-4}$ beat $10^{-4}$ (79.5 vs.\ 77.6).
 
 LoRA Qwen reaches 82.8 test macro F1 (Table~\ref{tab:results}); each seed (80.8 to 84.8) beats the
 best RoBERTa seed (76.4). Prompting reaches 57.6 zero-shot and about 69 with demos: zero-shot Qwen
@@ -463,12 +463,15 @@ input length all differ, we do not attribute the gain to any one of them.
 
 The overlap groups (Table~\ref{tab:overlap}) answer our question. Prompted Qwen has no seen-abstract
 advantage: with 3 demos it is as accurate on different-label as on same-label pairs (75.5\% vs.\
-74.4\%), and its wrong different-label predictions match the nearest training claim's label no more
-often than its errors elsewhere predict (73\% vs.\ 79\% expected). LoRA Qwen is far better than
-RoBERTa on different-label pairs (75.5\% vs.\ 59.4\%), so the gap to same-label pairs shrinks from 34
-to 18 points, but it remains, and its wrong different-label predictions repeat the training label in
-83\% of cases against 49\% expected. The shortcut therefore comes from fine-tuning on pairs that share
-abstracts with test, not from RoBERTa: a stronger model makes fewer such errors, but the same kind.
+74.4\%), and its errors do not echo training labels (73\% vs.\ 79\% expected). To test fine-tuning, we repeat the retraining experiment
+with LoRA Qwen (test macro F1 75.9 without the overlap, 80.0 for the random control). Against the control, removing the overlap lowers same-label accuracy from
+94.0\% to 84.5\% (RoBERTa: 94.0\% to 77.9\%), so Qwen also profits from having seen an abstract with
+its label. Unlike RoBERTa, it is not misled by it: different-label accuracy does not rise without the
+overlap (69.0\% vs.\ 70.9\%; RoBERTa: 49.4\% to 66.3\%), and the share of wrong different-label
+predictions that repeat the training label barely moves (65\% vs.\ 71\%, against 47--48\% expected;
+RoBERTa: 89\% to 58\%). That share stays above chance even without any overlap, so alone it overstates recall. A
+stronger model thus still learns the abstracts it was trained on, but reads the claim when the
+remembered label does not fit.
 
 The claim edits (Table~\ref{tab:edits}) split the two shortcuts. LoRA Qwen reads word order: on
 entity swaps it is right 80.0\% of the time and stuck 15\% (RoBERTa 53.3\% and 46\%), plausibly
@@ -587,13 +590,10 @@ heart-failure incidence ``decreased by 10\% in women since 1979'' is labelled Su
 abstract says incidence ``did not change over time''; the model predicts Refutes.
 
 \textbf{Errors fixed by Qwen.} Taking the majority label over seeds, LoRA Qwen fixes 44 of the
-baseline's errors and introduces 12. The fixed errors cover every category: 13 where the baseline
-recalled the training label, 11 missed evidence, 10 spurious evidence, 8 polarity flips and 2 with
-the evidence cut off. For example, the baseline calls ``A total of 1,000 people in the UK are
-asymptomatic carriers of vCJD'' NEI in every seed, while Qwen correctly finds it refuted by the
-reported 493 carriers per million. Four of its 12 new errors are polarity flips, such as calling ``CX3CR1 on the Th2 cells promotes
-airway inflammation'' Refutes when the abstract gives the evidence through a knockout (``CX3CR1-deficient
-mice \ldots\ show reduced lung disease'').
+baseline's errors and introduces 12. The fixed errors span every category (13 recalled label, 11 missed and 10
+spurious evidence, 8 polarity, 2 cut off). For example, Qwen finds ``A total of 1,000 people in the UK are asymptomatic
+carriers of vCJD'' refuted by the reported 493 per million; the baseline says NEI. Four of its 12 new errors are polarity flips, such as calling ``CX3CR1 on the Th2 cells promotes
+airway inflammation'' Refutes when the evidence is a knockout that reduces lung disease.
 
 \section{Conclusions}
 We fine-tuned \texttt{roberta-large-mnli} on SciFact claim--abstract pairs and reached 74.4 macro
@@ -607,9 +607,8 @@ claim contradicts a training claim on the same abstract, comes from recalling th
 training label. Hand-checked claim edits show that a negation word acts as a cue for Refutes and
 that swapping the compared entities is largely ignored. An error analysis attributes 36\% of the
 baseline's errors to recalling the training label and 43\% to finding or missing evidence.
-A general LLM separates the causes: prompted Qwen2.5-1.5B shows no label recall but reaches only
-about 69 macro F1, while LoRA fine-tuning raises it to 82.8 and fixes entity swaps, yet brings back
-the recall of training labels and keeps the negation cue. Together these results suggest that a verifier's SciFact score overstates how well it
+LoRA-tuned Qwen2.5-1.5B reaches 82.8 and fixes entity swaps; it still profits from
+seen abstracts but, unlike RoBERTa, is not misled by them, and it keeps the negation cue. Together these results suggest that a verifier's SciFact score overstates how well it
 reads claims, and that evaluation should control for shared abstracts and include minimal edits.
 
 \section*{Limitations}

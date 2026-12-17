@@ -7,7 +7,7 @@ speaker notes.
 
 ## Slide 1: Title
 
-Hi, I'm Yohan, presenting with Amogh and Binoy. Our project asks a simple question: when a model
+Hi, I'm Yohan, presenting on behalf of our team: Amogh, Binoy and me. We asked a simple question: when a model
 verifies a scientific claim, is it actually reading the evidence, or is it getting the right answer
 for the wrong reasons?
 

@@ -69,28 +69,28 @@ word order is ignored: swap the two things being compared, and it's right only a
 
 ## Slide 10: Test 3: a stronger model (Qwen)
 
-Would a stronger, more general model read better? For our extension we used Qwen 2.5, a
-1.5-billion-parameter instruction-tuned model. A prompt with a few examples gets about 70;
-fine-tuning it with LoRA, a lightweight fine-tuning method, gets 82.8, eight points above RoBERTa. Then we reran the overlap experiment.
-Without the overlap, Qwen loses nearly 10 points on same-label pairs, so it memorizes abstracts too.
-But unlike RoBERTa, its different-label pairs don't improve, so that memory wasn't misleading it:
-when the remembered label doesn't fit, it goes with the claim.
+Would a stronger, more general model read better? For our extension we used Qwen, an open language
+model with one and a half billion parameters. Just prompting it with a few examples gets about 70.
+Fine-tuning it with LoRA, a lightweight method, gets 82.8: eight points above RoBERTa. Then we reran
+the overlap experiment. Without the overlap, Qwen loses nearly 10 points on same-label pairs, so it
+memorizes abstracts too. But unlike RoBERTa, it doesn't get better on the different-label pairs. So
+the memory wasn't misleading it.
 
 ## Slide 11: Qwen on the claim edits
 
-On the edits, Qwen fixes one shortcut but not the other. It gets swapped entities right 78 percent
-of the time, against 53, likely thanks to far more pretraining. But "not" still means Refutes: every
-seed calls 11 of the 13 true negated claims false, and even a three-example prompt does almost the
-same, so the cue doesn't come only from fine-tuning on SciFact. And part of the gain is just reading more: where
-RoBERTa cuts the abstract short, Qwen is 14 points better.
+On the edits, Qwen fixes one shortcut but not the other. On swapped entities it's right 78 percent of
+the time, versus 53 for RoBERTa, probably thanks to much more pretraining. But "not" still means
+Refutes: it calls 11 out of 13 true claims with "not" false. Even with just three examples in a
+prompt, it does almost the same, so this habit doesn't come only from our training data. And part of
+the gain is simply reading more: where RoBERTa cuts the abstract short, Qwen is 14 points better.
 
 ## Slide 12: Error analysis
 
-To see where the baseline still fails, we put every error into one category. The
-biggest group, over a third, is that memory effect, like this birth-weight claim: the training claim
-said the opposite, and every seed repeated it. Missing real evidence, or seeing evidence that isn't
-there, makes up most of the rest. Qwen fixes 44 of these errors and adds 12, and memory errors are
-the largest group it fixes.
+To see where the baseline still fails, we put every error into one category. The biggest group, over
+a third, is that memory effect, like this birth-weight claim: the training claim said the opposite,
+and every seed repeated it. Most of the rest is the model missing evidence that's there, or seeing
+evidence that isn't. Qwen fixes 44 of these errors and adds only 12, and the memory errors are the
+ones it fixes most.
 
 ## Slide 13: Connection to the class
 

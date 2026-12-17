@@ -48,8 +48,8 @@ it remembers each abstract's label instead of reading the new claim.
 That's only a correlation, so we tested it. We retrained without the 251 training pairs whose
 abstracts appear in test, and, as a control, without 251 random pairs. Both score about the same
 overall, so what matters is which pairs go. Look at the orange bars: without the overlap, the edge on
-same-label pairs shrinks and different-label pairs improve. The gap falls from 45 points to 12, while
-the control keeps it. So that gap was memory, not reading.
+same-label pairs shrinks and different-label pairs improve. The gap between them is 45 points after
+random removal, but only 12 without the overlap. So that gap was memory, not reading.
 
 ## Slide 8: Test 2: edit the claim, keep the abstract
 
@@ -63,25 +63,25 @@ even found five SciFact labels that contradict their own abstracts.
 
 Paraphrases are fine: answers change only 11 percent of the time. But two shortcuts show up. First,
 "not" means Refutes. When negation makes a true claim false, the model is right 91 percent of the
-time; when it makes a false claim true, only 28. That's learned: SciFact's false claims were often
-written by negating true ones, so in training, claims with "not" are Refutes twice as often. Second,
+time; when it makes a false claim true, only 28. That matches the data: SciFact's false claims were
+often written by negating true ones, so in training, claims with "not" are Refutes twice as often. Second,
 word order is ignored: swap the two things being compared, and it's right only about half the time.
 
 ## Slide 10: Test 3: a stronger model (Qwen)
 
 Would a stronger, more general model read better? For our extension we used Qwen 2.5, a
 1.5-billion-parameter instruction-tuned model. A prompt with a few examples gets about 70;
-fine-tuning with LoRA gets 82.8, eight points above RoBERTa. Then we reran the overlap experiment.
+fine-tuning it with LoRA, a lightweight fine-tuning method, gets 82.8, eight points above RoBERTa. Then we reran the overlap experiment.
 Without the overlap, Qwen loses nearly 10 points on same-label pairs, so it memorizes abstracts too.
-But unlike RoBERTa, its different-label pairs don't improve: when the memory doesn't fit the claim,
-Qwen reads the claim.
+But unlike RoBERTa, its different-label pairs don't improve, so that memory wasn't misleading it:
+when the remembered label doesn't fit, it goes with the claim.
 
 ## Slide 11: Qwen on the claim edits
 
 On the edits, Qwen fixes one shortcut but not the other. It gets swapped entities right 78 percent
 of the time, against 53, likely thanks to far more pretraining. But "not" still means Refutes: every
 seed calls 11 of the 13 true negated claims false, and even a three-example prompt does almost the
-same, so the cue doesn't need SciFact training. And part of the gain is just reading more: where
+same, so the cue doesn't come only from fine-tuning on SciFact. And part of the gain is just reading more: where
 RoBERTa cuts the abstract short, Qwen is 14 points better.
 
 ## Slide 12: Error analysis
@@ -94,10 +94,11 @@ the largest group it fixes.
 
 ## Slide 13: Connection to the class
 
-This project drew on a lot from the course: fine-tuning pretrained transformers, transfer from
-natural language inference, prompting and fine-tuning an LLM, and careful held-out evaluation. Our
-biggest lessons: new claims don't guarantee a new test, a matched control turns a pattern into
-evidence, and small hand-made edits are a cheap, sharp way to see what a model reads.
+This project drew on the course throughout: fine-tuning pretrained transformers, transfer from
+natural language inference, prompting and fine-tuning an LLM, and held-out evaluation. Our biggest
+lessons: new claims don't guarantee a new test, a matched control turns a pattern into evidence, and
+small hand-made edits are a cheap, sharp probe. The main limit is size: our edit sets are small, so
+the next step is scaling them up with an outside annotator.
 
 ## Slide 14: Takeaways
 

@@ -429,14 +429,14 @@ the model kept the original label although the gold label changed.}
 does not (Table~\ref{tab:edits}). The edits that change the meaning expose two shortcuts
 (Table~\ref{tab:edit-examples}). First, \emph{a negation word acts as a Refutes cue}. Negating a
 true claim is handled almost perfectly (90.9\%), but negating a false claim, which makes it true,
-mostly fails (27.8\%), and half of those errors keep the old Refutes label. In our training data,
+mostly fails (27.8\%), and half of these edits keep the old Refutes label. In our training data,
 claims with a negation word are Refutes 38\% of the time against 19\% for other claims (84 vs.\ 719
 pairs), consistent with annotation artifacts in NLI data
 \citep{gururangan-etal-2018-annotation}. When an edited claim contains a negation word but is true,
 the model predicts Refutes for 9 of 13, so its high accuracy on Supports$\to$Refutes negations
 mostly reflects the cue. Second, \emph{word order is largely ignored}. Reversing a direction word
 is handled fairly well (78.4\%), but swapping the two compared entities, which keeps the same words
-in a new order, is not (53.3\%, with 46\% of errors keeping the old label). The overlap-removed
+in a new order, is not (53.3\%, with 46\% of these edits keeping the old label). The overlap-removed
 model is stuck less often on Refutes$\to$Supports negations (22\% vs.\ 50\% for the full model and
 33\% for the random control), but with 18 pairs and one seed we treat this as a lead.
 

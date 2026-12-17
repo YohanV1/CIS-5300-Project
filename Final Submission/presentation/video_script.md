@@ -1,108 +1,111 @@
 # Video script (voice over the slides)
 
-About 7 minutes at a relaxed pace. The same text is in each slide's speaker notes, so PowerPoint's
-recorder (Record > From Beginning) shows it as you go.
+About 900 words: 6 to 6.5 minutes at a normal speaking pace (140 to 150 words a minute), plus a beat
+at each slide change. If a practice run goes over 7 minutes, drop the last sentence of slides 12 and
+13. The slides show the numbers; the script says what they mean. The same text is in each slide's
+speaker notes.
 
 ## Slide 1: Title
 
-Hi, I'm Yohan, presenting for Amogh, Binoy and myself. Our question: do scientific claim verifiers
-actually read the evidence, or do they get their scores from shortcuts?
+Hi, I'm Yohan, presenting with Amogh and Binoy. Our project asks a simple question: when a model
+verifies a scientific claim, is it actually reading the evidence, or is it getting the right answer
+for the wrong reasons?
 
 ## Slide 2: Why this topic
 
-Scientific findings get repeated far from the study behind them, and checking a claim takes time and
-expertise, so automatic verification is attractive. But it only helps if the model actually reads the study,
-because one word like "not" flips a claim's meaning.
+Here's why it matters. Scientific findings travel through the news and social media, usually without
+the study behind them, and checking them takes expertise. Automatic verification could help, but only
+if the model really reads, because one word like "not" can flip a claim.
 
 ## Slide 3: The task
 
-We use SciFact. The input is a claim and an abstract it cites; the output is Supports, Refutes, or
-Not Enough Info. These two claims share almost every word but have opposite labels. So: do
-fine-tuned verifiers compare the claim with the evidence, or lean on shortcuts?
+We use SciFact. The model gets a claim and an abstract it cites, and decides: supports, refutes, or
+not enough info. These two claims share almost every word but have opposite labels. A model that only
+matches words would treat them the same.
 
 ## Slide 4: Data and metrics
 
-SciFact's test labels are private, so we split the labelled claims ourselves: 803 training, 116 dev
-and 339 test claim-abstract pairs. We report macro F1, the mean F1 over the three labels, because
-Refutes is only a fifth of the data. Always predicting Not Enough Info gets 38 percent accuracy, but
-only 18.5 macro F1.
+SciFact's test labels are private, so we made our own split: about 800 training pairs, 116 dev and
+339 test. We use macro F1, which weighs all three labels equally, because Refutes is rare: always
+answering "not enough info" gets 38 percent accuracy, but only 18.5 macro F1.
 
 ## Slide 5: Strong numbers on SciFact
 
-Our baseline is RoBERTa-large, pretrained on MNLI and fine-tuned on the claim and the full abstract.
-Zero-shot it gets 36.8. Fine-tuned, it gets 74.4, averaged over three seeds: training on SciFact is
-what makes it strong. But is it reading the evidence? The rest of the talk tests that.
+Our baseline is RoBERTa-large, pretrained on natural language inference, then fine-tuned on SciFact.
+Fine-tuning takes it from 36.8 to 74.4, so on paper it's a strong verifier. The rest of the talk asks
+how it gets there.
 
 ## Slide 6: Clue: abstracts seen in training
 
-Our first clue: test claims are new, but 203 of the 339 test pairs use an abstract that training
-also uses, with a different claim. Accuracy is 94 percent when that training claim had the same
-label, but 59 when its label was different. And on those different-label pairs, 88 percent of the
-wrong answers repeat the training claim's label, where the model's usual errors predict 46. Our
-hypothesis: the model recalls each abstract's training label instead of reading the claim.
+Here's our first clue. The test claims are new, but most of their abstracts aren't: 203 of the 339
+test pairs reuse an abstract from training, paired there with another claim. If that training claim
+had the same label, the model is right 94 percent of the time; if not, only 59. And 88 percent of
+its mistakes there simply repeat the training label, nearly twice what we'd expect. Our hypothesis:
+it remembers each abstract's label instead of reading the new claim.
 
 ## Slide 7: Test 1: retrain without the overlap
 
-That was only a correlation, so we tested it. We retrained three ways, three seeds each: on all the
-training data; without the 251 pairs whose abstract appears in test; and, as a control, without 251
-random pairs. Both smaller sets get the same overall F1, so only which pairs go matters. Removing
-the overlap drops same-label accuracy from 94 to 78 and raises different-label accuracy from 49 to
-66. The gap shrinks from 45 points to 12; the random control keeps it. So much of the accuracy on
-seen abstracts is recall, not reading.
+That's only a correlation, so we tested it. We retrained without the 251 training pairs whose
+abstracts appear in test, and, as a control, without 251 random pairs. Both score about the same
+overall, so what matters is which pairs go. Look at the orange bars: without the overlap, the edge on
+same-label pairs shrinks and different-label pairs improve. The gap falls from 45 points to 12, while
+the control keeps it. So that gap was memory, not reading.
 
 ## Slide 8: Test 2: edit the claim, keep the abstract
 
-Next, as Grace suggested, we changed only the claim. Negation adds or removes a "not". Swaps reverse
-a direction word, or exchange the two things being compared: same words, new order. Paraphrases
-keep the meaning. We labelled every edit against the abstract instead of assuming a flip, and all
-three of us checked each one: 176 edits. Along the way we found five SciFact labels that contradict
-their own abstracts.
+Our second test, suggested by our mentor Grace, changes only the claim. A negation adds or removes
+"not". A swap reverses a direction, like increases to decreases, or swaps the two things being
+compared: same words, opposite meaning. A paraphrase rewords the claim without changing it. We never
+assumed a label flips: all three of us checked every edit against the abstract, giving 176 edits. We
+even found five SciFact labels that contradict their own abstracts.
 
 ## Slide 9: Results: two shortcuts
 
-Paraphrases are fine: only 11 percent of predictions change. But two shortcuts show up. First,
-"not" means Refutes. Negating a true claim looks great, 91 percent, but negating a false claim,
-which makes it true, gets only 28. True claims with a negation word are called Refutes 9 times out
-of 13, and in training such claims are Refutes twice as often. Second, word order is ignored:
-reversing a direction word works, but swapping the compared entities gets only 53 percent.
+Paraphrases are fine: answers change only 11 percent of the time. But two shortcuts show up. First,
+"not" means Refutes. When negation makes a true claim false, the model is right 91 percent of the
+time; when it makes a false claim true, only 28. That's learned: SciFact's false claims were often
+written by negating true ones, so in training, claims with "not" are Refutes twice as often. Second,
+word order is ignored: swap the two things being compared, and it's right only about half the time.
 
 ## Slide 10: Test 3: a stronger model (Qwen)
 
-Our extension asks whether a stronger, general model reads better. We used Qwen 2.5, 1.5 billion
-parameters, prompted with zero, three or six examples, and fine-tuned with LoRA. Prompting alone
-reaches about 70. LoRA reaches 82.8, eight points above RoBERTa. Then we reran the overlap test on
-Qwen. Removing the overlap costs it 9 points on same-label pairs, so it also learns the abstracts
-it trains on. But unlike RoBERTa, the different-label pairs don't improve: the remembered label
-never misled it. It reads the claim when the memory doesn't fit.
+Would a stronger, more general model read better? For our extension we used Qwen 2.5, a
+1.5-billion-parameter instruction-tuned model. A prompt with a few examples gets about 70;
+fine-tuning with LoRA gets 82.8, eight points above RoBERTa. Then we reran the overlap experiment.
+Without the overlap, Qwen loses nearly 10 points on same-label pairs, so it memorizes abstracts too.
+But unlike RoBERTa, its different-label pairs don't improve: when the memory doesn't fit the claim,
+Qwen reads the claim.
 
 ## Slide 11: Qwen on the claim edits
 
-On the claim edits, Qwen reads word order: it gets 78 percent of entity swaps right, against 53 for
-RoBERTa. But the negation cue stays. In every seed, it calls 11 of 13 true negated claims Refutes,
-and with just three examples in a prompt it does the same, so the cue doesn't need SciFact
-training. Part of Qwen's gain is simply reading more: on the 62 pairs where RoBERTa cuts the
-abstract at 512 tokens, Qwen is 14 points better.
+On the edits, Qwen fixes one shortcut but not the other. It gets swapped entities right 78 percent
+of the time, against 53, likely thanks to far more pretraining. But "not" still means Refutes: every
+seed calls 11 of the 13 true negated claims false, and even a three-example prompt does almost the
+same, so the cue doesn't need SciFact training. And part of the gain is just reading more: where
+RoBERTa cuts the abstract short, Qwen is 14 points better.
 
 ## Slide 12: Error analysis
 
-We sorted every baseline error into one category with a script. The largest group, 36 percent, is
-recalling the training label, like this birth-weight claim, whose training twin said the opposite.
-Missed and spurious evidence together are 43 percent, and polarity flips 15. Qwen fixes 44 of
-these errors and adds 12, and recall errors are the biggest group it fixes.
+To see where the baseline still fails, we put every error into one category. The
+biggest group, over a third, is that memory effect, like this birth-weight claim: the training claim
+said the opposite, and every seed repeated it. Missing real evidence, or seeing evidence that isn't
+there, makes up most of the rest. Qwen fixes 44 of these errors and adds 12, and memory errors are
+the largest group it fixes.
 
 ## Slide 13: Connection to the class
 
-The project builds on the course: fine-tuning pretrained transformers, transfer from natural
-language inference, prompting and fine-tuning an LLM, and careful evaluation on held-out data. What
-we learned: disjoint claims are not enough, a matched control turns a correlation into evidence,
-and minimal edits are a cheap, sharp probe.
+This project drew on a lot from the course: fine-tuning pretrained transformers, transfer from
+natural language inference, prompting and fine-tuning an LLM, and careful held-out evaluation. Our
+biggest lessons: new claims don't guarantee a new test, a matched control turns a pattern into
+evidence, and small hand-made edits are a cheap, sharp way to see what a model reads.
 
 ## Slide 14: Takeaways
 
-Three takeaways. First, 74.4 F1 overstates reading: much of it is recall of seen abstracts. Second,
-the model uses cues: "not" pushes it to Refutes, and swapped entities go unnoticed. Third, test with
-controls: split test pairs by shared abstracts and add minimal edits. A stronger model fixes word
-order and isn't misled by memory, but keeps the negation cue. Thank you.
+So, do claim verifiers read the evidence? Partly. First, a 74.4 F1 overstates it: much of the
+accuracy on familiar abstracts is memory. Second, the model leans on cues: "not" pushes it toward
+Refutes, and swapped entities slip past. A stronger model fixes word order and isn't fooled by
+memory, but keeps the "not" cue. Third, evaluate with controls: split the test set by shared
+abstracts and add minimal edits, because one score hides both shortcuts. Thanks for listening.
 
 ## Appendix slides (not in the video)
 

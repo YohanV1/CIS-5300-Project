@@ -7,7 +7,7 @@ report/acl.sty, acl_natbib.bst       ACL style files (github.com/acl-org/acl-sty
 presentation/Claim Verifiers Final Presentation.pptx   final slides (14 + 2 appendix); the speaker
                                      notes hold the video script
 presentation/Claim Verifiers Final Presentation.pdf    PDF export of the slides (from Keynote)
-presentation/video_script.md         the voice-over script, slide by slide (about 900 words, ~7 min)
+presentation/video_script.md         the voice-over script, slide by slide (about 900 words, 6 to 6.5 min)
 presentation/qwen_slides.md          Qwen results written up for the slides
 code/error_analysis.py               error categories, examples, and system comparison
 output/error_analysis.txt            error analysis of the best system (roberta-large-mnli, M2, seeds 1-3)

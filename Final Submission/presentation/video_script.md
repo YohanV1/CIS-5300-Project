@@ -11,9 +11,8 @@ actually read the evidence, or do they get their scores from shortcuts?
 ## Slide 2: Why this topic
 
 Scientific findings get repeated far from the study behind them, and checking a claim takes time and
-expertise, so automatic verification is attractive. But it only helps if the model reads the study.
-A model that just matches "vitamin D" and "fracture" can be confidently wrong, and one word like
-"not" flips the meaning.
+expertise, so automatic verification is attractive. But it only helps if the model actually reads the study,
+because one word like "not" flips a claim's meaning.
 
 ## Slide 3: The task
 
@@ -31,8 +30,8 @@ only 18.5 macro F1.
 ## Slide 5: Strong numbers on SciFact
 
 Our baseline is RoBERTa-large, pretrained on MNLI and fine-tuned on the claim and the full abstract.
-Zero-shot it gets 36.8. Fine-tuned, it gets 74.4, averaged over three seeds. A strong model by the
-numbers. The rest of the talk asks how it gets there.
+Zero-shot it gets 36.8. Fine-tuned, it gets 74.4, averaged over three seeds: training on SciFact is
+what makes it strong. But is it reading the evidence? The rest of the talk tests that.
 
 ## Slide 6: Clue: abstracts seen in training
 
@@ -93,10 +92,10 @@ these errors and adds 12, and recall errors are the biggest group it fixes.
 
 ## Slide 13: Connection to the class
 
-The project builds on the course: fine-tuning pretrained transformers for sentence pairs, transfer
-from natural language inference, and careful evaluation with macro F1 on held-out data. What we
-learned: disjoint claims are not enough, a matched control turns a correlation into evidence, and
-minimal edits are a cheap, sharp probe.
+The project builds on the course: fine-tuning pretrained transformers, transfer from natural
+language inference, prompting and fine-tuning an LLM, and careful evaluation on held-out data. What
+we learned: disjoint claims are not enough, a matched control turns a correlation into evidence,
+and minimal edits are a cheap, sharp probe.
 
 ## Slide 14: Takeaways
 
